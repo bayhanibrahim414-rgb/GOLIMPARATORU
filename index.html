@@ -8,7 +8,6 @@
     <meta name="apple-mobile-web-app-title" content="GOL İMPARATORU">
     <meta name="theme-color" content="#F8FAFC">
     <title>GOL İMPARATORU | Dikey Şampiyona Futbolu</title>
-    <!-- Dinamik Özel Oyun Logosu (Ana Ekrana Eklendiğinde Harf Yerine Görünür) -->
     <link id="dynamic-favicon" rel="icon" type="image/png">
     <link id="dynamic-apple-icon" rel="apple-touch-icon">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -28,7 +27,6 @@
             --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
         }
 
-        /* Futbol Atmosferi Temaları (Yalnızca Ayarlar Menüsünden Değiştirilir) */
         body.theme-daylight {
             --bg-main: #F8FAFC;
             --bg-card: #FFFFFF;
@@ -99,7 +97,6 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Daha Geniş ve Ferah Dikey Stadyum Çerçevesi */
         #app-shell {
             width: 100%;
             max-width: 600px;
@@ -129,14 +126,9 @@
             color: #FFFFFF;
             transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .btn-accent:hover {
-            background-color: var(--accent-hover);
-        }
-        .btn-accent:active {
-            transform: scale(0.97);
-        }
+        .btn-accent:hover { background-color: var(--accent-hover); }
+        .btn-accent:active { transform: scale(0.97); }
 
-        /* Görkemli İmparatorluk Arması Animasyonları */
         @keyframes crownFloat {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-5px); }
@@ -154,24 +146,11 @@
             0%, 100% { opacity: 0.35; transform: rotate(-4deg); }
             50% { opacity: 0.75; transform: rotate(4deg); }
         }
-        .emblem-crown {
-            animation: crownFloat 2.8s ease-in-out infinite;
-            transform-origin: center;
-        }
-        .emblem-ball {
-            animation: ballSpin 3.1s ease-in-out infinite;
-            transform-origin: center;
-        }
-        .emblem-aura {
-            animation: imperialAura 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-            transform-origin: center;
-        }
-        .emblem-beams {
-            animation: floodlightSweep 4s ease-in-out infinite;
-            transform-origin: 130px 130px;
-        }
+        .emblem-crown { animation: crownFloat 2.8s ease-in-out infinite; transform-origin: center; }
+        .emblem-ball { animation: ballSpin 3.1s ease-in-out infinite; transform-origin: center; }
+        .emblem-aura { animation: imperialAura 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite; transform-origin: center; }
+        .emblem-beams { animation: floodlightSweep 4s ease-in-out infinite; transform-origin: 130px 130px; }
 
-        /* Altın İmparator Başlık Gradyanı */
         .imperial-title-grad {
             background: linear-gradient(135deg, #B45309 0%, #F59E0B 45%, #D97706 75%, #78350F 100%);
             -webkit-background-clip: text;
@@ -183,44 +162,28 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* 2X Gol Süresi Saha Çerçeve Parlaması */
         @keyframes doubleGoalGlow {
             0%, 100% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.65), inset 0 0 14px rgba(245, 158, 11, 0.35); border-color: #F59E0B; }
             50% { box-shadow: 0 0 28px rgba(239, 68, 68, 0.85), inset 0 0 22px rgba(245, 158, 11, 0.55); border-color: #EF4444; }
         }
-        .double-goal-active {
-            animation: doubleGoalGlow 1s infinite;
-        }
+        .double-goal-active { animation: doubleGoalGlow 1s infinite; }
 
-        /* Karşılıklı 2. Oyuncu Üst Paneli (180 Derece Döndürülmüş) */
-        .rotated-p2 {
-            transform: rotate(180deg);
-        }
-
-        .touch-zone {
-            touch-action: none;
-        }
+        .rotated-p2 { transform: rotate(180deg); }
 
         .action-btn {
-            transition: transform 0.08s ease, background-color 0.15s ease;
+            transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
             touch-action: none;
         }
-        .action-btn:active {
-            transform: scale(0.92);
-        }
+        .action-btn:active { transform: scale(0.92); }
 
-        /* Gol Yazısı Animasyonu */
         @keyframes goalBannerIn {
             0% { transform: scale(0.25) rotate(-5deg); opacity: 0; }
             55% { transform: scale(1.1) rotate(2deg); opacity: 1; }
             80% { transform: scale(0.97) rotate(-1deg); opacity: 1; }
             100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
-        .goal-banner-anim {
-            animation: goalBannerIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
+        .goal-banner-anim { animation: goalBannerIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
 
-        /* Yatay Kaydırılabilir Önizleme Kartları */
         .preview-scroll {
             display: flex;
             gap: 0.6rem;
@@ -228,32 +191,192 @@
             padding-bottom: 0.35rem;
             scroll-snap-type: x mandatory;
         }
-        .preview-scroll::-webkit-scrollbar {
-            height: 4px;
+        .preview-scroll::-webkit-scrollbar { height: 4px; }
+        .preview-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
+        .preview-item { scroll-snap-align: start; flex-shrink: 0; }
+
+        /* KUTU OLMADAN SAHA İÇİ DAHİL HER YERDE BELİREN ŞEFFAF DİNAMİK JOYSTICK */
+        .floating-joystick-overlay {
+            position: fixed;
+            width: 96px;
+            height: 96px;
+            margin-left: -48px;
+            margin-top: -48px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 45;
+            opacity: 0;
+            transition: opacity 0.12s ease;
         }
-        .preview-scroll::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.45);
-            border-radius: 999px;
+        .floating-joystick-overlay.visible {
+            opacity: 1;
         }
-        .preview-item {
-            scroll-snap-align: start;
-            flex-shrink: 0;
+        .floating-joystick-knob {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            pointer-events: none;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
         }
     </style>
 </head>
 <body class="theme-daylight">
 
+    <!-- OYUNA ÖZEL VEKTÖREL SİMGE HAVUZU -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+            <symbol id="ico-crown" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 17L2 7l5.5 4L12 4l4.5 7L22 7l-1 10H3zm1 2h16v2H4v-2z"/>
+            </symbol>
+            <symbol id="ico-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9.5"/>
+                <polygon points="12,7.5 16,10.5 14.5,15.2 9.5,15.2 8,10.5" fill="currentColor"/>
+                <line x1="12" y1="7.5" x2="12" y2="2.5"/>
+                <line x1="16" y1="10.5" x2="20.8" y2="8.8"/>
+                <line x1="14.5" y1="15.2" x2="17.5" y2="19.5"/>
+                <line x1="9.5" y1="15.2" x2="6.5" y2="19.5"/>
+                <line x1="8" y1="10.5" x2="3.2" y2="8.8"/>
+            </symbol>
+            <symbol id="ico-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3.2"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </symbol>
+            <symbol id="ico-trophy" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 3h12v4a6 6 0 0 1-5 5.91V16h3a2 2 0 0 1 2 2v2H6v-2a2 2 0 0 1 2-2h3v-3.09A6 6 0 0 1 6 7V3zm-3 1h2v3a3 3 0 0 1-2-2.83V4zm18 0v.17A3 3 0 0 1 19 7V4h2z"/>
+            </symbol>
+            <symbol id="ico-bolt" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </symbol>
+            <symbol id="ico-flame" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2c.5 3.5-1.5 5.5-3 7.5-1.5 2-2 4-1 6.5 1 2.5 4 4 6.5 3.5 3-.6 5-3.6 4.5-7-.4-2.8-2.2-4.7-3.5-6.5-.4 1.8-1.4 2.8-2.5 3-.2-2.5-.2-4.8-1-7z"/>
+            </symbol>
+            <symbol id="ico-shield" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2z"/>
+            </symbol>
+            <symbol id="ico-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="4.5"/>
+                <line x1="12" y1="1" x2="12" y2="5"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="1" y1="12" x2="5" y2="12"/>
+                <line x1="19" y1="12" x2="23" y2="12"/>
+            </symbol>
+            <symbol id="ico-users" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="8.5" cy="8" r="3.5"/>
+                <path d="M2.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5H2.5z"/>
+                <circle cx="16.5" cy="9" r="2.8"/>
+                <path d="M15 14.5c2.8.3 5 2.2 5 5h-4.5c0-1.9-.6-3.6-1.6-4.8.4-.1.7-.2 1.1-.2z"/>
+            </symbol>
+            <symbol id="ico-bot" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="7" width="16" height="12" rx="3"/>
+                <rect x="10.8" y="2.5" width="2.4" height="3.5" rx="1"/>
+                <circle cx="9" cy="12.5" r="1.7" fill="#FFFFFF"/>
+                <circle cx="15" cy="12.5" r="1.7" fill="#FFFFFF"/>
+                <rect x="8.5" y="16" width="7" height="1.5" rx="0.7" fill="#FFFFFF"/>
+            </symbol>
+            <symbol id="ico-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/>
+                <line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/>
+                <line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+            </symbol>
+            <symbol id="ico-speaker" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 5L6 9H2v6h4l5 4V5zm5.5 7c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zm2.5 0c0 3.2-1.9 5.9-4.6 7.1l.8 1.8C18.6 19.3 21 15.9 21 12s-2.4-7.3-5.8-8.9l-.8 1.8c2.7 1.2 4.6 3.9 4.6 7.1z"/>
+            </symbol>
+            <symbol id="ico-vibrate" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="7" y="4" width="10" height="16" rx="2"/>
+                <path d="M3 8h1.5v8H3V8zm16.5 0H21v8h-1.5V8zM1 10h1.2v4H1v-4zm20.8 0H23v4h-1.2v-4z"/>
+            </symbol>
+            <symbol id="ico-stadium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <ellipse cx="12" cy="8" rx="9" ry="4"/>
+                <path d="M3 8v8c0 2.2 4 4 9 4s9-1.8 9-4V8"/>
+                <path d="M8 19.5V15a4 4 0 0 1 8 0v4.5"/>
+            </symbol>
+            <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+            </symbol>
+            <symbol id="ico-star" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>
+            </symbol>
+            <symbol id="ico-pause" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </symbol>
+            <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </symbol>
+            <symbol id="ico-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+            </symbol>
+            <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </symbol>
+            <symbol id="ico-sun" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32l2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="ico-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- SAHA İÇİ DAHİL HER YERDE BELİREN ŞEFFAF YÜZEN JOYSTICKLER -->
+    <div id="float-joy-p1" class="floating-joystick-overlay">
+        <svg viewBox="0 0 120 120" class="absolute inset-0 w-full h-full pointer-events-none">
+            <polygon id="p1-arrow-up" points="60,10 51,23 69,23" fill="rgba(255,255,255,0.55)" />
+            <polygon id="p1-arrow-down" points="60,110 51,97 69,97" fill="rgba(255,255,255,0.55)" />
+            <polygon id="p1-arrow-left" points="10,60 23,51 23,69" fill="rgba(255,255,255,0.55)" />
+            <polygon id="p1-arrow-right" points="110,60 97,51 97,69" fill="rgba(255,255,255,0.55)" />
+            <circle id="p1-arrow-ul" cx="25" cy="25" r="3.5" fill="rgba(255,255,255,0.55)" />
+            <circle id="p1-arrow-ur" cx="95" cy="25" r="3.5" fill="rgba(255,255,255,0.55)" />
+            <circle id="p1-arrow-dl" cx="25" cy="95" r="3.5" fill="rgba(255,255,255,0.55)" />
+            <circle id="p1-arrow-dr" cx="95" cy="95" r="3.5" fill="rgba(255,255,255,0.55)" />
+        </svg>
+        <div id="float-knob-p1" class="floating-joystick-knob bg-green-600/75"></div>
+    </div>
+
+    <div id="float-joy-p2" class="floating-joystick-overlay rotated-p2">
+        <svg viewBox="0 0 120 120" class="absolute inset-0 w-full h-full pointer-events-none">
+            <polygon id="p2-arrow-up" points="60,10 51,23 69,23" fill="rgba(255,255,255,0.55)" />
+            <polygon id="p2-arrow-down" points="60,110 51,97 69,97" fill="rgba(255,255,255,0.55)" />
+            <polygon id="p2-arrow-left" points="10,60 23,51 23,69" fill="rgba(255,255,255,0.55)" />
+            <polygon id="p2-arrow-right" points="110,60 97,51 97,69" fill="rgba(255,255,255,0.55)" />
+            <circle id="p2-arrow-ul" cx="25" cy="25" r="3.5" fill="rgba(255,255,255,0.55)" />
+            <circle id="p2-arrow-ur" cx="95" cy="25" r="3.5" fill="rgba(255,255,255,0.55)" />
+            <circle id="p2-arrow-dl" cx="25" cy="95" r="3.5" fill="rgba(255,255,255,0.55)" />
+            <circle id="p2-arrow-dr" cx="95" cy="95" r="3.5" fill="rgba(255,255,255,0.55)" />
+        </svg>
+        <div id="float-knob-p2" class="floating-joystick-knob bg-rose-500/75"></div>
+    </div>
+
     <div id="app-shell">
-        <!-- ==================== 1. GİRİŞ EKRANI (BAŞLA & ALTINDA AYARLAR) ==================== -->
+        <!-- ==================== 1. GİRİŞ EKRANI ==================== -->
         <section id="intro-screen" class="absolute inset-0 z-50 flex flex-col items-center justify-between p-5 text-center transition-opacity duration-300" style="background: radial-gradient(circle at top, var(--bg-card) 0%, var(--bg-main) 100%);">
             <div class="pt-3">
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase border border-amber-300/60" style="background-color: #FEF3C7; color: #B45309;">
-                    <span>👑</span>
+                    <svg class="w-3.5 h-3.5"><use href="#ico-crown"/></svg>
                     <span>ŞAMPİYONA SÜRÜMÜ • PRO AI</span>
                 </span>
             </div>
 
-            <!-- Görkemli Çok Katmanlı Animasyonlu İmparatorluk Arması -->
             <div class="flex flex-col items-center my-auto">
                 <div class="relative w-48 h-48 flex items-center justify-center drop-shadow-xl">
                     <svg id="brand-logo-svg" viewBox="0 0 260 260" class="w-full h-full">
@@ -277,24 +400,19 @@
                             </linearGradient>
                         </defs>
 
-                        <!-- Stadyum Projektör Işıkları -->
                         <g class="emblem-beams">
                             <polygon points="130,130 35,25 85,15" fill="url(#beamGrad)" />
                             <polygon points="130,130 225,25 175,15" fill="url(#beamGrad)" />
                         </g>
 
-                        <!-- Dış Altın Hale -->
                         <circle cx="130" cy="136" r="102" fill="none" stroke="url(#royalGold)" stroke-width="3.5" class="emblem-aura" />
 
-                        <!-- Defne Yaprakları Çelengi (Sol & Sağ) -->
                         <g fill="url(#royalGold)">
-                            <!-- Sol Defne Dalı -->
                             <path d="M56 184 Q28 145 38 92 Q45 135 66 172 Z" />
                             <ellipse cx="36" cy="154" rx="11" ry="5" transform="rotate(-35 36 154)" />
                             <ellipse cx="31" cy="132" rx="11" ry="5" transform="rotate(-20 31 132)" />
                             <ellipse cx="33" cy="109" rx="11" ry="5" transform="rotate(-5 33 109)" />
                             <ellipse cx="42" cy="88" rx="10" ry="4.5" transform="rotate(15 42 88)" />
-                            <!-- Sağ Defne Dalı -->
                             <path d="M204 184 Q232 145 222 92 Q215 135 194 172 Z" />
                             <ellipse cx="224" cy="154" rx="11" ry="5" transform="rotate(35 224 154)" />
                             <ellipse cx="229" cy="132" rx="11" ry="5" transform="rotate(20 229 132)" />
@@ -302,7 +420,6 @@
                             <ellipse cx="218" cy="88" rx="10" ry="4.5" transform="rotate(-15 218 88)" />
                         </g>
 
-                        <!-- İmparatorluk Tacı (Üst) -->
                         <g class="emblem-crown">
                             <path d="M92 52 L84 26 L108 40 L130 18 L152 40 L176 26 L168 52 Z" fill="url(#royalGold)" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round" />
                             <rect x="92" y="51" width="76" height="8" rx="3" fill="#B45309" />
@@ -311,20 +428,15 @@
                             <circle cx="176" cy="24" r="3.5" fill="#38BDF8" />
                         </g>
 
-                        <!-- Ana Çift Katmanlı Şampiyona Kalkanı -->
                         <path d="M130 62 L198 86 L188 164 C182 198 156 220 130 232 C104 220 78 198 72 164 L62 86 Z" fill="url(#royalGold)" />
                         <path d="M130 69 L191 91 L182 161 C177 192 153 212 130 223 C107 212 83 192 78 161 L69 91 Z" fill="url(#shieldInner)" stroke="url(#emeraldCrest)" stroke-width="5" />
 
-                        <!-- Kalkan İçi Stadyum Çim Şeritleri -->
                         <path d="M84 162 Q130 186 176 162 L169 182 Q130 204 91 182 Z" fill="url(#emeraldCrest)" />
                         <path d="M96 188 Q130 206 164 188" fill="none" stroke="url(#royalGold)" stroke-width="4" stroke-linecap="round" />
 
-                        <!-- Dokulu Şampiyona Futbol Topu -->
                         <g class="emblem-ball">
                             <circle cx="130" cy="128" r="33" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" />
-                            <!-- Altın Çevre Halkası -->
                             <circle cx="130" cy="128" r="27" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6 4" />
-                            <!-- Beşgen Paneller -->
                             <polygon points="130,111 145,122 139,140 121,140 115,122" fill="#0F172A" />
                             <line x1="130" y1="111" x2="130" y2="95" stroke="#0F172A" stroke-width="3.5" />
                             <line x1="145" y1="122" x2="160" y2="116" stroke="#0F172A" stroke-width="3.5" />
@@ -333,9 +445,12 @@
                             <line x1="115" y1="122" x2="100" y2="116" stroke="#0F172A" stroke-width="3.5" />
                         </g>
 
-                        <!-- Alt Kurdele Bandı (3 Yıldızlı) -->
                         <path d="M74 214 L186 214 L178 232 L82 232 Z" fill="url(#royalGold)" stroke="#78350F" stroke-width="2" />
-                        <text x="130" y="227" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900" letter-spacing="2">★ ★ ★</text>
+                        <g fill="#FFFFFF" transform="translate(103, 217)">
+                            <polygon points="6,0 7.8,3.6 11.8,4.2 8.9,7 9.6,11 6,9.1 2.4,11 3.1,7 0.2,4.2 4.2,3.6"/>
+                            <polygon points="27,0 28.8,3.6 32.8,4.2 29.9,7 30.6,11 27,9.1 23.4,11 24.1,7 21.2,4.2 25.2,3.6"/>
+                            <polygon points="48,0 49.8,3.6 53.8,4.2 50.9,7 51.6,11 48,9.1 44.4,11 45.1,7 42.2,4.2 46.2,3.6"/>
+                        </g>
                     </svg>
                 </div>
 
@@ -343,34 +458,42 @@
                     GOL İMPARATORU
                 </h1>
                 <p class="text-xs sm:text-sm font-semibold mt-1.5 max-w-xs" style="color: var(--text-secondary);">
-                    40 Takım • 6 Parodi Lig • Karşılıklı 1'e 1 Stadyum Düellosu ve Pro Yapay Zeka!
+                    40 Takım • 6 Parodi Lig • Kupa Turnuvası • Penaltılar • 1'e 1 ve Taktiksel Yapay Zeka
                 </p>
             </div>
 
-            <!-- BAŞLA ve Hemen Altında AYARLAR -->
             <div class="w-full max-w-xs space-y-3 pb-3">
                 <button id="btn-intro-start" class="w-full py-4 px-6 rounded-2xl btn-accent font-black text-lg tracking-wide shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
-                    <span>⚽ BAŞLA</span>
+                    <svg class="w-5 h-5"><use href="#ico-ball"/></svg>
+                    <span>BAŞLA</span>
                 </button>
                 <button id="btn-intro-settings" class="w-full py-3.5 px-6 rounded-2xl app-card font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition">
-                    <span>⚙️ AYARLAR</span>
+                    <svg class="w-4 h-4"><use href="#ico-gear"/></svg>
+                    <span>AYARLAR</span>
                 </button>
             </div>
         </section>
 
-        <!-- ==================== 2. AYARLAR MODALI (YALNIZCA GİRİŞ EKRANINDAN AÇILIR) ==================== -->
+        <!-- ==================== 2. AYARLAR MODALI ==================== -->
         <div id="settings-modal" class="hidden absolute inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="app-card w-full max-w-sm p-5 space-y-4">
                 <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
-                    <h2 class="text-base font-black flex items-center gap-2"><span>⚙️</span><span>Oyun Ayarları</span></h2>
-                    <button id="btn-close-settings" class="w-8 h-8 rounded-xl app-subtle font-bold text-sm cursor-pointer">✕</button>
+                    <h2 class="text-base font-black flex items-center gap-2">
+                        <svg class="w-4 h-4 text-green-600"><use href="#ico-gear"/></svg>
+                        <span>Oyun Ayarları</span>
+                    </h2>
+                    <button id="btn-close-settings" class="w-8 h-8 rounded-xl app-subtle font-bold text-sm flex items-center justify-center cursor-pointer">
+                        <svg class="w-4 h-4"><use href="#ico-close"/></svg>
+                    </button>
                 </div>
 
-                <!-- Ses Efektleri & Stadyum Melodisi -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="font-extrabold text-xs">🔊 Ses Efektleri & Stadyum</p>
+                            <p class="font-extrabold text-xs flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-green-600"><use href="#ico-speaker"/></svg>
+                                <span>Ses Efektleri & Stadyum</span>
+                            </p>
                             <p class="text-[11px]" style="color: var(--text-secondary);">Şut, pas, düdük ve tribün sesleri</p>
                         </div>
                         <input type="checkbox" id="setting-sound-toggle" checked class="w-5 h-5 accent-green-600 cursor-pointer">
@@ -384,30 +507,38 @@
                     </div>
                 </div>
 
-                <!-- Dokunuş / Titreşim Geri Bildirimi -->
                 <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-color);">
                     <div>
-                        <p class="font-extrabold text-xs">📳 Dokunuş & Titreşim</p>
+                        <p class="font-extrabold text-xs flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-green-600"><use href="#ico-vibrate"/></svg>
+                            <span>Dokunuş & Titreşim</span>
+                        </p>
                         <p class="text-[11px]" style="color: var(--text-secondary);">Topa vuruş ve gol anında titreşim</p>
                     </div>
                     <input type="checkbox" id="setting-haptic-toggle" checked class="w-5 h-5 accent-green-600 cursor-pointer">
                 </div>
 
-                <!-- Futbol Atmosferi Temaları -->
                 <div class="pt-2 border-t space-y-2" style="border-color: var(--border-color);">
-                    <p class="font-extrabold text-xs">🏟️ Stadyum Arayüz Teması</p>
+                    <p class="font-extrabold text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-green-600"><use href="#ico-stadium"/></svg>
+                        <span>Stadyum Arayüz Teması</span>
+                    </p>
                     <div class="grid grid-cols-2 gap-2">
-                        <button data-theme="theme-daylight" class="theme-opt-btn p-2.5 rounded-xl border-2 border-green-600 bg-white text-slate-900 font-bold text-[11px] text-left cursor-pointer">
-                            ☀️ Gündüz Stadyumu
+                        <button data-theme="theme-daylight" class="theme-opt-btn p-2.5 rounded-xl border-2 border-green-600 bg-white text-slate-900 font-bold text-[11px] text-left cursor-pointer flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-amber-500 shrink-0"><use href="#ico-sun"/></svg>
+                            <span>Gündüz Stadyumu</span>
                         </button>
-                        <button data-theme="theme-grass" class="theme-opt-btn p-2.5 rounded-xl border-2 border-transparent bg-emerald-50 text-emerald-950 font-bold text-[11px] text-left cursor-pointer">
-                            🌿 Klasik Çim
+                        <button data-theme="theme-grass" class="theme-opt-btn p-2.5 rounded-xl border-2 border-transparent bg-emerald-50 text-emerald-950 font-bold text-[11px] text-left cursor-pointer flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0"><use href="#ico-shield"/></svg>
+                            <span>Klasik Çim</span>
                         </button>
-                        <button data-theme="theme-winter" class="theme-opt-btn p-2.5 rounded-xl border-2 border-transparent bg-sky-50 text-sky-950 font-bold text-[11px] text-left cursor-pointer">
-                            ❄️ Kış Derbisi
+                        <button data-theme="theme-winter" class="theme-opt-btn p-2.5 rounded-xl border-2 border-transparent bg-sky-50 text-sky-950 font-bold text-[11px] text-left cursor-pointer flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-sky-500 shrink-0"><use href="#ico-snow"/></svg>
+                            <span>Kış Derbisi</span>
                         </button>
-                        <button data-theme="theme-champions" class="theme-opt-btn p-2.5 rounded-xl border-2 border-transparent bg-slate-800 text-white font-bold text-[11px] text-left cursor-pointer">
-                            🏆 Şampiyonlar Gecesi
+                        <button data-theme="theme-champions" class="theme-opt-btn p-2.5 rounded-xl border-2 border-transparent bg-slate-800 text-white font-bold text-[11px] text-left cursor-pointer flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0"><use href="#ico-trophy"/></svg>
+                            <span>Şampiyonlar Gecesi</span>
                         </button>
                     </div>
                 </div>
@@ -418,11 +549,12 @@
             </div>
         </div>
 
-        <!-- ==================== 3. MAÇ KURULUM EKRANI (CANLI ÖNİZLEMELİ) ==================== -->
+        <!-- ==================== 3. MAÇ KURULUM EKRANI ==================== -->
         <section id="setup-screen" class="hidden absolute inset-0 z-30 flex flex-col overflow-hidden">
             <header class="px-4 py-2.5 flex items-center justify-between border-b shrink-0" style="background-color: var(--bg-card); border-color: var(--border-color);">
-                <button id="btn-back-intro" class="px-3 py-1.5 rounded-xl app-subtle font-bold text-xs cursor-pointer">
-                    ← Giriş
+                <button id="btn-back-intro" class="px-3 py-1.5 rounded-xl app-subtle font-bold text-xs cursor-pointer flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5"><use href="#ico-back"/></svg>
+                    <span>Giriş</span>
                 </button>
                 <span class="font-black text-sm tracking-tight">MAÇ KURULUMU</span>
                 <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">40 Takım</span>
@@ -430,23 +562,47 @@
 
             <div class="flex-1 overflow-y-auto p-3 space-y-3 pb-24">
                 
-                <!-- 1. Karşılaşma Türü, Hız ve Süre -->
+                <!-- 1. Karşılaşma Türü, Bot Zorluğu, Hız ve Süre -->
                 <div class="app-card p-3 space-y-2.5">
                     <div>
                         <span class="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">1. Karşılaşma Türü</span>
                         <div class="grid grid-cols-2 gap-2">
                             <button data-mode="1v1" class="mode-btn py-2 px-2 rounded-xl font-extrabold text-xs border-2 border-green-600 bg-green-600/10 cursor-pointer flex items-center justify-center gap-1.5">
-                                <span>👥</span><span>Karşılıklı 1'e 1</span>
+                                <svg class="w-4 h-4"><use href="#ico-users"/></svg>
+                                <span>Karşılıklı 1'e 1</span>
                             </button>
                             <button data-mode="bot" class="mode-btn py-2 px-2 rounded-xl font-extrabold text-xs border-2 border-transparent app-subtle cursor-pointer flex items-center justify-center gap-1.5">
-                                <span>🤖</span><span>Bota Karşı (Çok Zor)</span>
+                                <svg class="w-4 h-4"><use href="#ico-bot"/></svg>
+                                <span>Bota Karşı</span>
                             </button>
+                            <button data-mode="tournament" class="mode-btn py-2 px-2 rounded-xl font-extrabold text-xs border-2 border-transparent app-subtle cursor-pointer flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4 text-amber-600"><use href="#ico-trophy"/></svg>
+                                <span>Kupa Turnuvası</span>
+                            </button>
+                            <button data-mode="penalty" class="mode-btn py-2 px-2 rounded-xl font-extrabold text-xs border-2 border-transparent app-subtle cursor-pointer flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4 text-sky-600"><use href="#ico-target"/></svg>
+                                <span>Seri Penaltılar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bot Zorluk Seviyesi -->
+                    <div id="bot-difficulty-box" class="hidden pt-2 border-t space-y-1.5" style="border-color: var(--border-color);">
+                        <span class="block text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">Yapay Zeka Zorluk Seviyesi</span>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button data-diff="easy" class="diff-btn py-1.5 rounded-lg font-bold text-[11px] border-2 border-transparent app-subtle cursor-pointer">Kolay</button>
+                            <button data-diff="medium" class="diff-btn py-1.5 rounded-lg font-bold text-[11px] border-2 border-transparent app-subtle cursor-pointer">Orta</button>
+                            <button data-diff="hard" class="diff-btn py-1.5 rounded-lg font-extrabold text-[11px] border-2 border-green-600 bg-green-600/10 cursor-pointer">Zor</button>
+                            <button data-diff="legend" class="diff-btn py-1.5 rounded-lg font-bold text-[11px] border-2 border-transparent app-subtle cursor-pointer">Efsane</button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5 pt-2 border-t" style="border-color: var(--border-color);">
                         <div>
-                            <span class="block text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">⚡ Oyun Hızı</span>
+                            <span class="flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">
+                                <svg class="w-3.5 h-3.5"><use href="#ico-bolt"/></svg>
+                                <span>Oyun Hızı</span>
+                            </span>
                             <div class="grid grid-cols-3 gap-1">
                                 <button data-speed="slow" class="speed-btn py-1.5 rounded-lg font-bold text-[11px] border-2 border-transparent app-subtle cursor-pointer">Yavaş</button>
                                 <button data-speed="normal" class="speed-btn py-1.5 rounded-lg font-extrabold text-[11px] border-2 border-green-600 bg-green-600/10 cursor-pointer">Normal</button>
@@ -454,7 +610,10 @@
                             </div>
                         </div>
                         <div>
-                            <span class="block text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">⏱️ Maç Süresi</span>
+                            <span class="flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">
+                                <svg class="w-3.5 h-3.5"><use href="#ico-clock"/></svg>
+                                <span>Maç Süresi</span>
+                            </span>
                             <select id="select-duration" class="w-full py-1.5 px-2.5 rounded-lg app-subtle font-extrabold text-xs outline-none cursor-pointer">
                                 <option value="120" selected>2 Dakika</option>
                                 <option value="180">3 Dakika</option>
@@ -470,7 +629,7 @@
                     </div>
                 </div>
 
-                <!-- 2. Kadro Düzeni (3v3 - 6v6 +1 Kaleci / Kalecisiz Mod) -->
+                <!-- 2. Kadro Düzeni -->
                 <div class="app-card p-3">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">2. Takım Kadrosu</span>
@@ -494,13 +653,15 @@
                 <div class="app-card p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">3. Parodi Lig & Takım Seçimi</span>
-                        <button id="btn-random-both" class="text-[11px] font-bold px-2.5 py-1 rounded-lg app-subtle cursor-pointer">🎲 Rastgele Eşleş</button>
+                        <button id="btn-random-both" class="text-[11px] font-bold px-2.5 py-1 rounded-lg app-subtle cursor-pointer flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-green-600"><use href="#ico-shuffle"/></svg>
+                            <span>Rastgele Eşleş</span>
+                        </button>
                     </div>
 
                     <div id="league-tabs" class="preview-scroll"></div>
 
                     <div class="grid grid-cols-2 gap-2.5">
-                        <!-- Alt Kale (1. Oyuncu) -->
                         <div class="p-2.5 rounded-xl app-subtle flex flex-col items-center text-center">
                             <span class="text-[10px] font-black uppercase text-green-600 mb-1">Alt Kale (1. Oyuncu)</span>
                             <canvas id="canvas-prev-p1" width="60" height="60" class="w-14 h-14 my-0.5"></canvas>
@@ -509,10 +670,9 @@
                                 <button data-side="p1" data-kit="0" class="kit-sel-btn py-1 rounded text-[10px] font-extrabold border border-green-600 bg-green-600 text-white cursor-pointer">1. Forma</button>
                                 <button data-side="p1" data-kit="1" class="kit-sel-btn py-1 rounded text-[10px] font-bold border border-slate-300 bg-white text-slate-700 cursor-pointer">2. Forma</button>
                             </div>
-                            <span id="celeb-p1-text" class="text-[10px] font-bold mt-1.5 opacity-80">🎊 Sarı-Lacivert Konfeti</span>
+                            <span id="celeb-p1-text" class="text-[10px] font-bold mt-1.5 opacity-85 flex items-center justify-center gap-1"></span>
                         </div>
 
-                        <!-- Üst Kale (2. Oyuncu / Bot) -->
                         <div class="p-2.5 rounded-xl app-subtle flex flex-col items-center text-center">
                             <span id="label-p2-role" class="text-[10px] font-black uppercase text-rose-600 mb-1">Üst Kale (2. Oyuncu)</span>
                             <canvas id="canvas-prev-p2" width="60" height="60" class="w-14 h-14 my-0.5"></canvas>
@@ -521,24 +681,24 @@
                                 <button data-side="p2" data-kit="0" class="kit-sel-btn py-1 rounded text-[10px] font-extrabold border border-green-600 bg-green-600 text-white cursor-pointer">1. Forma</button>
                                 <button data-side="p2" data-kit="1" class="kit-sel-btn py-1 rounded text-[10px] font-bold border border-slate-300 bg-white text-slate-700 cursor-pointer">2. Forma</button>
                             </div>
-                            <span id="celeb-p2-text" class="text-[10px] font-bold mt-1.5 opacity-80">🔥 Sarı-Kırmızı Alevler</span>
+                            <span id="celeb-p2-text" class="text-[10px] font-bold mt-1.5 opacity-85 flex items-center justify-center gap-1"></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. Parodi Stadyum Seçimi (Seçmeden Görsel Önizlemeli Kartlar) -->
+                <!-- 4. Stadyum Seçimi -->
                 <div class="app-card p-3 space-y-1.5">
                     <span class="block text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">4. Stadyum Seçimi (Önizlemeli)</span>
                     <div id="stadium-preview-list" class="preview-scroll"></div>
                 </div>
 
-                <!-- 5. Saha Çizgi Deseni Seçimi (Seçmeden Görsel Önizlemeli Kartlar) -->
+                <!-- 5. Saha Çizgi Deseni Seçimi -->
                 <div class="app-card p-3 space-y-1.5">
                     <span class="block text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">5. Saha Çizgi Deseni</span>
                     <div id="pattern-preview-list" class="preview-scroll"></div>
                 </div>
 
-                <!-- 6. Maç Topu Seçimi (Seçmeden Görsel Önizlemeli Kartlar) -->
+                <!-- 6. Maç Topu Seçimi -->
                 <div class="app-card p-3 space-y-1.5">
                     <span class="block text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">6. Maç Topu Seçimi</span>
                     <div id="ball-preview-list" class="preview-scroll"></div>
@@ -547,65 +707,50 @@
 
             <div class="p-3 border-t shrink-0" style="background-color: var(--bg-card); border-color: var(--border-color);">
                 <button id="btn-kickoff" class="w-full py-3.5 rounded-2xl btn-accent font-black text-base tracking-wide shadow-lg cursor-pointer flex items-center justify-center gap-2">
-                    <span>⚽ SANTRADAN BAŞLA</span>
+                    <svg class="w-5 h-5"><use href="#ico-ball"/></svg>
+                    <span>SANTRADAN BAŞLA</span>
                 </button>
             </div>
         </section>
 
-        <!-- ==================== 4. GENİŞ DİKEY KARŞILIKLI OYUN EKRANI ==================== -->
+        <!-- ==================== 4. GENİŞ DİKEY OYUN EKRANI ==================== -->
         <section id="game-screen" class="hidden absolute inset-0 z-40 flex flex-col justify-between overflow-hidden" style="background-color: var(--bg-main);">
             
-            <!-- ÜST KONTROL PANELİ (2. OYUNCU İÇİN 180° DÖNDÜRÜLMÜŞ + BUTONLAR YAN YANA) -->
+            <!-- KOMPAKT ÜST PANEL (SAHAYI KÜÇÜLTMEZ + BÜYÜK BUTONLAR) -->
             <div id="top-control-bar" class="w-full px-2.5 pt-1.5 pb-0.5 flex items-center justify-between shrink-0 z-20">
                 <div id="p2-face-to-face-panel" class="rotated-p2 w-full flex items-center justify-between gap-2">
-                    <!-- 2. Oyuncu Joystick -->
-                    <div id="joy-p2" class="touch-zone relative w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white/95 border-2 border-slate-200 shadow-md flex items-center justify-center shrink-0">
-                        <svg viewBox="0 0 120 120" class="absolute inset-0 w-full h-full pointer-events-none">
-                            <polygon id="p2-arrow-up" points="60,10 51,23 69,23" fill="#CBD5E1" />
-                            <polygon id="p2-arrow-down" points="60,110 51,97 69,97" fill="#CBD5E1" />
-                            <polygon id="p2-arrow-left" points="10,60 23,51 23,69" fill="#CBD5E1" />
-                            <polygon id="p2-arrow-right" points="110,60 97,51 97,69" fill="#CBD5E1" />
-                            <circle id="p2-arrow-ul" cx="25" cy="25" r="3.5" fill="#CBD5E1" />
-                            <circle id="p2-arrow-ur" cx="95" cy="25" r="3.5" fill="#CBD5E1" />
-                            <circle id="p2-arrow-dl" cx="25" cy="95" r="3.5" fill="#CBD5E1" />
-                            <circle id="p2-arrow-dr" cx="95" cy="95" r="3.5" fill="#CBD5E1" />
-                        </svg>
-                        <div id="knob-p2" class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-500 to-rose-700 shadow border-2 border-white pointer-events-none"></div>
-                    </div>
-
                     <!-- 2. Oyuncu Takım Etiketi -->
-                    <div class="flex flex-col items-center text-center min-w-0">
-                        <span id="p2-hud-name" class="text-[10px] font-black tracking-tight truncate max-w-[90px]">GALATASRAY</span>
-                        <span class="text-[8px] font-bold opacity-60">ÜST KALE</span>
+                    <div class="flex flex-col items-start text-left min-w-0">
+                        <span id="p2-hud-name" class="text-xs font-black tracking-tight truncate max-w-[130px]">GALATASRAY</span>
+                        <span class="text-[9px] font-bold opacity-60">ÜST KALE • EKRANA DOKUN</span>
                     </div>
 
-                    <!-- 2. Oyuncu Aksiyon Butonları YAN YANA (flex-row) -->
-                    <div class="flex flex-row items-center gap-1.5 shrink-0">
-                        <button id="btn-p2-secondary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[10px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center">
-                            PAS 🎯
+                    <!-- 2. Oyuncu Büyük Aksiyon Butonları -->
+                    <div class="flex flex-row items-center gap-2 shrink-0">
+                        <button id="btn-p2-secondary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[11px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center">
+                            PAS
                         </button>
-                        <button id="btn-p2-primary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] leading-tight shadow border-b-4 border-rose-700 cursor-pointer flex items-center justify-center text-center">
-                            ŞUT 🔥
+                        <button id="btn-p2-primary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-rose-500 text-white font-black text-xs leading-tight shadow border-b-4 border-rose-700 cursor-pointer flex items-center justify-center text-center">
+                            ŞUT
                         </button>
                     </div>
                 </div>
 
-                <!-- Bota Karşı Modunda Kompakt Üst Bilgi Şeridi (Sahaya Daha Fazla Alan Bırakır) -->
+                <!-- Bot / Turnuva / Penaltı Modunda Kompakt Üst Bilgi Şeridi -->
                 <div id="bot-top-banner" class="hidden w-full app-card px-3 py-1.5 flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="text-sm">🤖</span>
+                        <svg class="w-4 h-4 text-rose-600"><use href="#ico-bot"/></svg>
                         <div class="flex items-center gap-2">
                             <span id="bot-hud-name" class="text-xs font-black">GALATASRAY (BOT)</span>
-                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600">ÇOK ZOR</span>
+                            <span id="bot-diff-badge" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600">ZOR</span>
                         </div>
                     </div>
                     <span id="bot-stadium-label" class="text-[10px] font-bold" style="color: var(--text-secondary);">Boğazın İncisi</span>
                 </div>
             </div>
 
-            <!-- ORTA GENİŞ DİKEY SAHA & KOMPAKT SKOR TABELASI -->
+            <!-- ORTA GENİŞ DİKEY SAHA (MAKSİMUM ALAN) -->
             <div class="relative flex-1 w-full px-1.5 py-0.5 flex flex-col items-center justify-center overflow-hidden">
-                <!-- Tek Satır Kompakt Skor ve Süre Şeridi -->
                 <div class="w-full flex items-center justify-between px-2.5 py-1 mb-1 rounded-xl app-card text-xs z-20 shrink-0">
                     <div class="flex items-center gap-1.5">
                         <span id="score-dot-p1" class="w-3 h-3 rounded-full border border-slate-400"></span>
@@ -615,7 +760,9 @@
 
                     <div class="flex items-center gap-1.5">
                         <span id="hud-timer" class="font-black text-sm tabular-nums">02:00</span>
-                        <button id="btn-pause" class="w-6 h-6 rounded-lg app-subtle font-black text-[10px] flex items-center justify-center cursor-pointer">⏸</button>
+                        <button id="btn-pause" class="w-6 h-6 rounded-lg app-subtle font-black text-[10px] flex items-center justify-center cursor-pointer">
+                            <svg class="w-3 h-3"><use href="#ico-pause"/></svg>
+                        </button>
                     </div>
 
                     <div class="flex items-center gap-1.5">
@@ -625,9 +772,14 @@
                     </div>
                 </div>
 
+                <!-- Santra Pas Zorunluluğu Uyarı Şeridi -->
+                <div id="kickoff-banner" class="hidden w-full text-center py-0.5 mb-1 rounded-lg bg-sky-600 text-white font-black text-[10px] tracking-wider shadow shrink-0">
+                    SANTRA VURUŞU: OYUNA BAŞLAMAK İÇİN PAS TUŞUNA BASIN
+                </div>
+
                 <!-- 2X Gol Süresi Bildirim Şeridi -->
                 <div id="double-goal-banner" class="hidden w-full text-center py-0.5 mb-1 rounded-lg bg-gradient-to-r from-amber-500 via-red-500 to-amber-500 text-white font-black text-[10px] tracking-wider shadow animate-pulse shrink-0">
-                    ⚡ 2X GOL SÜRESİ AKTİF! ATILAN GOL 2 SAYILIR!
+                    2X GOL SÜRESİ AKTİF! ATILAN GOL 2 SAYILIR!
                 </div>
 
                 <!-- Genişletilmiş Dikey Stadyum Canvas Çerçevesi -->
@@ -657,7 +809,7 @@
                     <div id="match-end-modal" class="hidden absolute inset-0 z-30 bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4">
                         <div class="app-card p-5 max-w-xs w-full text-center space-y-4">
                             <div>
-                                <span class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">MAÇ SONUCU</span>
+                                <span id="end-stage-badge" class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">MAÇ SONUCU</span>
                                 <h2 id="end-winner-text" class="text-xl font-black mt-1.5">FERENBACHE KAZANDI!</h2>
                             </div>
                             <div class="flex items-center justify-center gap-4 py-2.5 rounded-xl app-subtle">
@@ -672,44 +824,32 @@
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
-                                <button id="btn-rematch" class="py-2.5 rounded-xl btn-accent font-extrabold text-xs cursor-pointer">🔄 RÖVANŞ</button>
-                                <button id="btn-to-setup" class="py-2.5 rounded-xl app-subtle font-extrabold text-xs cursor-pointer">🏠 MENÜ</button>
+                                <button id="btn-rematch" class="py-2.5 rounded-xl btn-accent font-extrabold text-xs cursor-pointer flex items-center justify-center gap-1">
+                                    <svg class="w-3.5 h-3.5"><use href="#ico-refresh"/></svg>
+                                    <span id="btn-rematch-label">RÖVANŞ</span>
+                                </button>
+                                <button id="btn-to-setup" class="py-2.5 rounded-xl app-subtle font-extrabold text-xs cursor-pointer">MENÜ</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ALT KONTROL PANELİ (1. OYUNCU JOYSTICK + YAN YANA BUTONLAR) -->
+            <!-- KOMPAKT ALT KONTROL PANELİ (SAHAYI KÜÇÜLTMEZ + BÜYÜK BUTONLAR) -->
             <div class="w-full px-2.5 pt-0.5 pb-2 flex items-center justify-between gap-2 shrink-0 z-20">
-                <!-- 1. Oyuncu Joystick -->
-                <div id="joy-p1" class="touch-zone relative w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white/95 border-2 border-slate-200 shadow-md flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 120 120" class="absolute inset-0 w-full h-full pointer-events-none">
-                        <polygon id="p1-arrow-up" points="60,10 51,23 69,23" fill="#CBD5E1" />
-                        <polygon id="p1-arrow-down" points="60,110 51,97 69,97" fill="#CBD5E1" />
-                        <polygon id="p1-arrow-left" points="10,60 23,51 23,69" fill="#CBD5E1" />
-                        <polygon id="p1-arrow-right" points="110,60 97,51 97,69" fill="#CBD5E1" />
-                        <circle id="p1-arrow-ul" cx="25" cy="25" r="3.5" fill="#CBD5E1" />
-                        <circle id="p1-arrow-ur" cx="95" cy="25" r="3.5" fill="#CBD5E1" />
-                        <circle id="p1-arrow-dl" cx="25" cy="95" r="3.5" fill="#CBD5E1" />
-                        <circle id="p1-arrow-dr" cx="95" cy="95" r="3.5" fill="#CBD5E1" />
-                    </svg>
-                    <div id="knob-p1" class="w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-green-700 shadow border-2 border-white pointer-events-none"></div>
+                <!-- 1. Oyuncu Takım Etiketi -->
+                <div class="flex flex-col items-start text-left min-w-0">
+                    <span id="p1-hud-name" class="text-xs font-black tracking-tight truncate max-w-[130px]">FERENBACHE</span>
+                    <span class="text-[9px] font-bold opacity-60">ALT KALE • EKRANA DOKUN</span>
                 </div>
 
-                <!-- Orta Bilgilendirme -->
-                <div class="flex flex-col items-center text-center min-w-0">
-                    <span id="p1-hud-name" class="text-[10px] font-black tracking-tight truncate max-w-[90px]">FERENBACHE</span>
-                    <span class="text-[8px] font-bold opacity-60">ALT KALE (1P)</span>
-                </div>
-
-                <!-- 1. Oyuncu Aksiyon Butonları YAN YANA (flex-row) -->
-                <div class="flex flex-row items-center gap-1.5 shrink-0">
-                    <button id="btn-p1-secondary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[10px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center">
-                        PAS 🎯
+                <!-- 1. Oyuncu Büyük Aksiyon Butonları -->
+                <div class="flex flex-row items-center gap-2 shrink-0">
+                    <button id="btn-p1-secondary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[11px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center">
+                        PAS
                     </button>
-                    <button id="btn-p1-primary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-green-600 text-white font-black text-[11px] leading-tight shadow border-b-4 border-green-800 cursor-pointer flex items-center justify-center text-center">
-                        ŞUT 🔥
+                    <button id="btn-p1-primary" class="action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-green-600 text-white font-black text-xs leading-tight shadow border-b-4 border-green-800 cursor-pointer flex items-center justify-center text-center">
+                        ŞUT
                     </button>
                 </div>
             </div>
@@ -718,7 +858,7 @@
 
     <script>
         /* ============================================================================
-           1. DİNAMİK ANA EKRAN İKONU VE FAVICON (GOL İMPARATORU TAÇLI ARMASI)
+           1. DİNAMİK ANA EKRAN İKONU VE FAVICON
         ============================================================================ */
         function generateImperialAppIcon() {
             const c = document.createElement('canvas');
@@ -726,7 +866,6 @@
             c.height = 256;
             const ctx = c.getContext('2d');
 
-            // Yuvarlatılmış Beyaz/Altın Zemin
             ctx.fillStyle = '#FFFFFF';
             ctx.beginPath();
             ctx.roundRect(0, 0, 256, 256, 54);
@@ -737,7 +876,6 @@
             goldGrad.addColorStop(0.5, '#F59E0B');
             goldGrad.addColorStop(1, '#B45309');
 
-            // Üst İmparatorluk Tacı
             ctx.fillStyle = goldGrad;
             ctx.beginPath();
             ctx.moveTo(86, 52);
@@ -750,7 +888,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Dış Altın Kalkan
             ctx.strokeStyle = goldGrad;
             ctx.lineWidth = 13;
             ctx.beginPath();
@@ -763,7 +900,6 @@
             ctx.closePath();
             ctx.stroke();
 
-            // Merkez Futbol Topu
             ctx.fillStyle = '#0F172A';
             ctx.beginPath();
             ctx.arc(128, 134, 40, 0, Math.PI * 2);
@@ -774,7 +910,6 @@
             ctx.arc(128, 134, 16, 0, Math.PI * 2);
             ctx.fill();
 
-            // Zümrüt Çim Kurdelesi
             ctx.strokeStyle = '#16A34A';
             ctx.lineWidth = 10;
             ctx.lineCap = 'round';
@@ -804,9 +939,7 @@
                     const AC = window.AudioContext || window.webkitAudioContext;
                     this.ctx = new AC();
                 }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume();
-                }
+                if (this.ctx.state === 'suspended') this.ctx.resume();
             }
 
             gainVal(scale = 1) {
@@ -989,64 +1122,65 @@
         const audio = new StadiumAudio();
 
         /* ============================================================================
-           3. 6 PARODİ LİG VE 40 TAKIM VERİTABANI (1. VE 2. ORİJİNAL FORMALAR + GOL EFEKTLERİ)
+           3. 6 PARODİ LİG VE 40 TAKIM VERİTABANI
         ============================================================================ */
         const LEAGUES = [
             {
                 id: 'super_ligim',
-                name: '🇹🇷 Süper Ligim',
+                name: 'Süper Ligim',
+                badge: 'TR',
                 teams: [
                     {
-                        id: 'ferenbache', name: 'Ferenbache', celeb: 'confetti', celebText: '🎊 Sarı-Lacivert Konfeti',
+                        id: 'ferenbache', name: 'Ferenbache', celeb: 'confetti', celebText: 'Sarı-Lacivert Konfeti',
                         kits: [
                             { style: 'stripes', primary: '#FACC15', secondary: '#1E3A8A', text: '#FFFFFF', gk: '#16A34A' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#1E3A8A', text: '#1E3A8A', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'galatasray', name: 'Galatasray', celeb: 'flames', celebText: '🔥 Sarı-Kırmızı Alevler',
+                        id: 'galatasray', name: 'Galatasray', celeb: 'flames', celebText: 'Sarı-Kırmızı Alevler',
                         kits: [
                             { style: 'halves', primary: '#DC2626', secondary: '#FACC15', text: '#FFFFFF', gk: '#0284C7' },
                             { style: 'sash', primary: '#18181B', secondary: '#DC2626', text: '#FACC15', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'besiktask', name: 'Beşiktaşk', celeb: 'sparks', celebText: '⚡ Siyah-Beyaz Şimşek',
+                        id: 'besiktask', name: 'Beşiktaşk', celeb: 'sparks', celebText: 'Siyah-Beyaz Şimşek',
                         kits: [
                             { style: 'stripes', primary: '#FFFFFF', secondary: '#0F172A', text: '#DC2626', gk: '#EAB308' },
                             { style: 'solid', primary: '#0F172A', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#0D9488' }
                         ]
                     },
                     {
-                        id: 'tarbzonspor', name: 'Tarbzonspor', celeb: 'confetti', celebText: '🎊 Bordo-Mavi Fırtına',
+                        id: 'tarbzonspor', name: 'Tarbzonspor', celeb: 'confetti', celebText: 'Bordo-Mavi Fırtına',
                         kits: [
                             { style: 'stripes', primary: '#881337', secondary: '#38BDF8', text: '#FFFFFF', gk: '#FACC15' },
                             { style: 'halves', primary: '#E0F2FE', secondary: '#881337', text: '#881337', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'basaksehri', name: 'Başakşehrim', celeb: 'flames', celebText: '🔥 Turuncu-Lacivert Ateş',
+                        id: 'basaksehri', name: 'Başakşehrim', celeb: 'flames', celebText: 'Turuncu-Lacivert Ateş',
                         kits: [
                             { style: 'halves', primary: '#F97316', secondary: '#1E3A8A', text: '#FFFFFF', gk: '#10B981' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#F97316', text: '#1E3A8A', gk: '#0F172A' }
                         ]
                     },
                     {
-                        id: 'goztepem', name: 'Göztepem', celeb: 'flames', celebText: '🔥 Sarı-Kırmızı İsyan',
+                        id: 'goztepem', name: 'Göztepem', celeb: 'flames', celebText: 'Sarı-Kırmızı İsyan',
                         kits: [
                             { style: 'stripes', primary: '#FACC15', secondary: '#DC2626', text: '#0F172A', gk: '#1E3A8A' },
                             { style: 'solid', primary: '#0F172A', secondary: '#FACC15', text: '#FACC15', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'samsunsporr', name: 'Samsunsporum', celeb: 'confetti', celebText: '🎊 Kırmızı-Beyaz Dalga',
+                        id: 'samsunsporr', name: 'Samsunsporum', celeb: 'confetti', celebText: 'Kırmızı-Beyaz Dalga',
                         kits: [
                             { style: 'stripes', primary: '#DC2626', secondary: '#FFFFFF', text: '#0F172A', gk: '#16A34A' },
                             { style: 'solid', primary: '#18181B', secondary: '#DC2626', text: '#FFFFFF', gk: '#EAB308' }
                         ]
                     },
                     {
-                        id: 'antalyasporum', name: 'Antalyasporum', celeb: 'confetti', celebText: '🎊 Akdeniz Ateşi',
+                        id: 'antalyasporum', name: 'Antalyasporum', celeb: 'confetti', celebText: 'Akdeniz Ateşi',
                         kits: [
                             { style: 'halves', primary: '#EF4444', secondary: '#FFFFFF', text: '#0F172A', gk: '#1E3A8A' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#EF4444', text: '#EF4444', gk: '#16A34A' }
@@ -1056,59 +1190,60 @@
             },
             {
                 id: 'premiyer_lig',
-                name: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premiyer Lig',
+                name: 'Premiyer Lig',
+                badge: 'EN',
                 teams: [
                     {
-                        id: 'arnesal', name: 'Arnesal', celeb: 'flames', celebText: '🔥 Topçu Alevleri',
+                        id: 'arnesal', name: 'Arnesal', celeb: 'flames', celebText: 'Topçu Alevleri',
                         kits: [
                             { style: 'sleeves', primary: '#EF4444', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#1E293B' },
                             { style: 'stripes', primary: '#FDE047', secondary: '#1E3A8A', text: '#1E3A8A', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'manchaster_city', name: 'Manchaster City', celeb: 'sparks', celebText: '⚡ Gökyüzü Dalgaları',
+                        id: 'manchaster_city', name: 'Manchaster City', celeb: 'sparks', celebText: 'Gökyüzü Dalgaları',
                         kits: [
                             { style: 'solid', primary: '#38BDF8', secondary: '#FFFFFF', text: '#0F172A', gk: '#E11D48' },
                             { style: 'stripes', primary: '#1E293B', secondary: '#9F1239', text: '#FACC15', gk: '#10B981' }
                         ]
                     },
                     {
-                        id: 'liverpul', name: 'Liverpul', celeb: 'flames', celebText: '🔥 Kızıl Stadyum Ateşi',
+                        id: 'liverpul', name: 'Liverpul', celeb: 'flames', celebText: 'Kızıl Stadyum Ateşi',
                         kits: [
                             { style: 'solid', primary: '#B91C1C', secondary: '#FACC15', text: '#FFFFFF', gk: '#0F172A' },
                             { style: 'halves', primary: '#FFFFFF', secondary: '#15803D', text: '#15803D', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'chelsi', name: 'Çelsi', celeb: 'confetti', celebText: '🎊 Kraliyet Mavisi Konfeti',
+                        id: 'chelsi', name: 'Çelsi', celeb: 'confetti', celebText: 'Kraliyet Mavisi Konfeti',
                         kits: [
                             { style: 'solid', primary: '#1D4ED8', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#FACC15' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#1D4ED8', text: '#1D4ED8', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'man_united', name: 'Manchaster United', celeb: 'flames', celebText: '🔥 Kırmızı Şeytan Ateşi',
+                        id: 'man_united', name: 'Manchaster United', celeb: 'flames', celebText: 'Kırmızı Şeytan Ateşi',
                         kits: [
                             { style: 'sleeves', primary: '#DC2626', secondary: '#0F172A', text: '#FFFFFF', gk: '#16A34A' },
                             { style: 'stripes', primary: '#FFFFFF', secondary: '#15803D', text: '#0F172A', gk: '#EAB308' }
                         ]
                     },
                     {
-                        id: 'tottenhem', name: 'Totenham', celeb: 'confetti', celebText: '🎊 Beyaz-Lacivert Konfeti',
+                        id: 'tottenhem', name: 'Totenham', celeb: 'confetti', celebText: 'Beyaz-Lacivert Konfeti',
                         kits: [
                             { style: 'sleeves', primary: '#FFFFFF', secondary: '#1E3A8A', text: '#1E3A8A', gk: '#16A34A' },
                             { style: 'solid', primary: '#1E3A8A', secondary: '#FACC15', text: '#FFFFFF', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'nyukastil', name: 'Nyukastıl', celeb: 'sparks', celebText: '⚡ Siyah-Beyaz Fırtına',
+                        id: 'nyukastil', name: 'Nyukastıl', celeb: 'sparks', celebText: 'Siyah-Beyaz Fırtına',
                         kits: [
                             { style: 'stripes', primary: '#0F172A', secondary: '#FFFFFF', text: '#FACC15', gk: '#16A34A' },
                             { style: 'solid', primary: '#15803D', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'aston_vila', name: 'Aston Vila', celeb: 'confetti', celebText: '🎊 Bordo-Mavi Konfeti',
+                        id: 'aston_vila', name: 'Aston Vila', celeb: 'confetti', celebText: 'Bordo-Mavi Konfeti',
                         kits: [
                             { style: 'sleeves', primary: '#881337', secondary: '#38BDF8', text: '#FFFFFF', gk: '#EAB308' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#881337', text: '#881337', gk: '#0F172A' }
@@ -1118,45 +1253,46 @@
             },
             {
                 id: 'la_ligam',
-                name: '🇪🇸 La Ligam',
+                name: 'La Ligam',
+                badge: 'ES',
                 teams: [
                     {
-                        id: 'real_madrit', name: 'Real Madrit', celeb: 'gold', celebText: '👑 Kraliyet Altın Yıldızları',
+                        id: 'real_madrit', name: 'Real Madrit', celeb: 'gold', celebText: 'Kraliyet Altın Yıldızları',
                         kits: [
                             { style: 'sash', primary: '#FFFFFF', secondary: '#EAB308', text: '#1E3A8A', gk: '#16A34A' },
                             { style: 'solid', primary: '#312E81', secondary: '#FACC15', text: '#FFFFFF', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'barcelone', name: 'Barcelone', celeb: 'confetti', celebText: '🎊 Bordo-Lacivert Konfeti',
+                        id: 'barcelone', name: 'Barcelone', celeb: 'confetti', celebText: 'Bordo-Lacivert Konfeti',
                         kits: [
                             { style: 'stripes', primary: '#1D4ED8', secondary: '#B91C1C', text: '#FACC15', gk: '#10B981' },
                             { style: 'sash', primary: '#FACC15', secondary: '#DC2626', text: '#1E3A8A', gk: '#0F172A' }
                         ]
                     },
                     {
-                        id: 'atletiko', name: 'Atletiko Madrit', celeb: 'flames', celebText: '🔥 Kırmızı-Beyaz Ateş',
+                        id: 'atletiko', name: 'Atletiko Madrit', celeb: 'flames', celebText: 'Kırmızı-Beyaz Ateş',
                         kits: [
                             { style: 'stripes', primary: '#DC2626', secondary: '#FFFFFF', text: '#1E3A8A', gk: '#0F172A' },
                             { style: 'solid', primary: '#1E3A8A', secondary: '#DC2626', text: '#FFFFFF', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'sevilya', name: 'Sevilya', celeb: 'confetti', celebText: '🎊 Endülüs Konfetisi',
+                        id: 'sevilya', name: 'Sevilya', celeb: 'confetti', celebText: 'Endülüs Konfetisi',
                         kits: [
                             { style: 'sash', primary: '#FFFFFF', secondary: '#DC2626', text: '#0F172A', gk: '#16A34A' },
                             { style: 'solid', primary: '#DC2626', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#0284C7' }
                         ]
                     },
                     {
-                        id: 'sosyedad', name: 'Real Sosyedad', celeb: 'sparks', celebText: '⚡ Bask Mavisi Şimşek',
+                        id: 'sosyedad', name: 'Real Sosyedad', celeb: 'sparks', celebText: 'Bask Mavisi Şimşek',
                         kits: [
                             { style: 'stripes', primary: '#2563EB', secondary: '#FFFFFF', text: '#0F172A', gk: '#EAB308' },
                             { style: 'solid', primary: '#0F172A', secondary: '#38BDF8', text: '#FFFFFF', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'bilbao', name: 'Atletik Bilba', celeb: 'flames', celebText: '🔥 Aslanlar Ateşi',
+                        id: 'bilbao', name: 'Atletik Bilba', celeb: 'flames', celebText: 'Aslanlar Ateşi',
                         kits: [
                             { style: 'stripes', primary: '#EF4444', secondary: '#FFFFFF', text: '#0F172A', gk: '#0F172A' },
                             { style: 'halves', primary: '#16A34A', secondary: '#FFFFFF', text: '#0F172A', gk: '#EA580C' }
@@ -1166,45 +1302,46 @@
             },
             {
                 id: 'seri_a',
-                name: '🇮🇹 Seri A',
+                name: 'Seri A',
+                badge: 'IT',
                 teams: [
                     {
-                        id: 'inter_milan', name: 'İnter Milan', celeb: 'sparks', celebText: '⚡ Mavi-Siyah Yıldırım',
+                        id: 'inter_milan', name: 'İnter Milan', celeb: 'sparks', celebText: 'Mavi-Siyah Yıldırım',
                         kits: [
                             { style: 'stripes', primary: '#1D4ED8', secondary: '#0F172A', text: '#FFFFFF', gk: '#EAB308' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#1D4ED8', text: '#0F172A', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'ac_milanos', name: 'AC Milanos', celeb: 'flames', celebText: '🔥 Kırmızı-Siyah Ateş',
+                        id: 'ac_milanos', name: 'AC Milanos', celeb: 'flames', celebText: 'Kırmızı-Siyah Ateş',
                         kits: [
                             { style: 'stripes', primary: '#DC2626', secondary: '#0F172A', text: '#FFFFFF', gk: '#16A34A' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#DC2626', text: '#0F172A', gk: '#0284C7' }
                         ]
                     },
                     {
-                        id: 'yuventus', name: 'Yuventus', celeb: 'sparks', celebText: '⚡ Siyah-Beyaz Şimşek',
+                        id: 'yuventus', name: 'Yuventus', celeb: 'sparks', celebText: 'Siyah-Beyaz Şimşek',
                         kits: [
                             { style: 'stripes', primary: '#FFFFFF', secondary: '#0F172A', text: '#FACC15', gk: '#16A34A' },
                             { style: 'solid', primary: '#FACC15', secondary: '#0F172A', text: '#0F172A', gk: '#1E3A8A' }
                         ]
                     },
                     {
-                        id: 'napoli', name: 'Napoli', celeb: 'confetti', celebText: '🎊 Gök Mavisi Konfeti',
+                        id: 'napoli', name: 'Napoli', celeb: 'confetti', celebText: 'Gök Mavisi Konfeti',
                         kits: [
                             { style: 'solid', primary: '#0EA5E9', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#0F172A' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#0EA5E9', text: '#0369A1', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'roma', name: 'Roma', celeb: 'gold', celebText: '👑 İmparatorluk Altını',
+                        id: 'roma', name: 'Roma', celeb: 'gold', celebText: 'İmparatorluk Altını',
                         kits: [
                             { style: 'sleeves', primary: '#9F1239', secondary: '#FACC15', text: '#FACC15', gk: '#16A34A' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#9F1239', text: '#9F1239', gk: '#0F172A' }
                         ]
                     },
                     {
-                        id: 'atalanta', name: 'Atalanta', celeb: 'sparks', celebText: '⚡ Lacivert-Siyah Dalga',
+                        id: 'atalanta', name: 'Atalanta', celeb: 'sparks', celebText: 'Lacivert-Siyah Dalga',
                         kits: [
                             { style: 'stripes', primary: '#1E3A8A', secondary: '#0F172A', text: '#FFFFFF', gk: '#EAB308' },
                             { style: 'halves', primary: '#FFFFFF', secondary: '#1E3A8A', text: '#0F172A', gk: '#16A34A' }
@@ -1214,45 +1351,46 @@
             },
             {
                 id: 'bundezliga',
-                name: '🇩🇪 Bundezliga',
+                name: 'Bundezliga',
+                badge: 'DE',
                 teams: [
                     {
-                        id: 'bayren', name: 'Bayren Münih', celeb: 'flames', celebText: '🔥 Bavyera Alevleri',
+                        id: 'bayren', name: 'Bayren Münih', celeb: 'flames', celebText: 'Bavyera Alevleri',
                         kits: [
                             { style: 'halves', primary: '#DC2626', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#0284C7' },
                             { style: 'sash', primary: '#0F172A', secondary: '#DC2626', text: '#FACC15', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'dortmunt', name: 'Borusya Dortmund', celeb: 'sparks', celebText: '⚡ Sarı Duvar Şimşeği',
+                        id: 'dortmunt', name: 'Borusya Dortmund', celeb: 'sparks', celebText: 'Sarı Duvar Şimşeği',
                         kits: [
                             { style: 'stripes', primary: '#FACC15', secondary: '#0F172A', text: '#FFFFFF', gk: '#0284C7' },
                             { style: 'solid', primary: '#0F172A', secondary: '#FACC15', text: '#FACC15', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'leverkuzen', name: 'Bayer Leverkuzen', celeb: 'flames', celebText: '🔥 Kırmızı-Siyah Fırtına',
+                        id: 'leverkuzen', name: 'Bayer Leverkuzen', celeb: 'flames', celebText: 'Kırmızı-Siyah Fırtına',
                         kits: [
                             { style: 'sash', primary: '#0F172A', secondary: '#DC2626', text: '#FFFFFF', gk: '#EAB308' },
                             { style: 'solid', primary: '#DC2626', secondary: '#0F172A', text: '#FFFFFF', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'laypzig', name: 'RB Laypzig', celeb: 'confetti', celebText: '🎊 Kırmızı Boğa Konfetisi',
+                        id: 'laypzig', name: 'RB Laypzig', celeb: 'confetti', celebText: 'Kırmızı Boğa Konfetisi',
                         kits: [
                             { style: 'sleeves', primary: '#FFFFFF', secondary: '#DC2626', text: '#1E3A8A', gk: '#0F172A' },
                             { style: 'solid', primary: '#1E3A8A', secondary: '#DC2626', text: '#FFFFFF', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'stutgart', name: 'Ştutgart', celeb: 'confetti', celebText: '🎊 Kırmızı Kuşak Konfeti',
+                        id: 'stutgart', name: 'Ştutgart', celeb: 'confetti', celebText: 'Kırmızı Kuşak Konfeti',
                         kits: [
                             { style: 'hoops', primary: '#FFFFFF', secondary: '#DC2626', text: '#0F172A', gk: '#16A34A' },
                             { style: 'solid', primary: '#DC2626', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#0F172A' }
                         ]
                     },
                     {
-                        id: 'frankfurt', name: 'Ayntraht Frankfurt', celeb: 'sparks', celebText: '⚡ Kartal Şimşeği',
+                        id: 'frankfurt', name: 'Ayntraht Frankfurt', celeb: 'sparks', celebText: 'Kartal Şimşeği',
                         kits: [
                             { style: 'stripes', primary: '#0F172A', secondary: '#DC2626', text: '#FFFFFF', gk: '#EAB308' },
                             { style: 'solid', primary: '#FFFFFF', secondary: '#0F172A', text: '#0F172A', gk: '#16A34A' }
@@ -1262,45 +1400,46 @@
             },
             {
                 id: 'dunya_devleri',
-                name: '🌍 Dünya Devleri',
+                name: 'Dünya Devleri',
+                badge: 'GL',
                 teams: [
                     {
-                        id: 'psg', name: 'Pari Sen Jermen', celeb: 'confetti', celebText: '🎊 Paris Konfetisi',
+                        id: 'psg', name: 'Pari Sen Jermen', celeb: 'confetti', celebText: 'Paris Konfetisi',
                         kits: [
                             { style: 'stripes', primary: '#1E3A8A', secondary: '#DC2626', text: '#FFFFFF', gk: '#16A34A' },
                             { style: 'sash', primary: '#FFFFFF', secondary: '#DC2626', text: '#1E3A8A', gk: '#EAB308' }
                         ]
                     },
                     {
-                        id: 'benfika', name: 'Benfika', celeb: 'flames', celebText: '🔥 Lizbon Kartalı Ateşi',
+                        id: 'benfika', name: 'Benfika', celeb: 'flames', celebText: 'Lizbon Kartalı Ateşi',
                         kits: [
                             { style: 'sleeves', primary: '#DC2626', secondary: '#FFFFFF', text: '#FFFFFF', gk: '#0F172A' },
                             { style: 'solid', primary: '#0F172A', secondary: '#DC2626', text: '#FACC15', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'porto', name: 'Porto', celeb: 'confetti', celebText: '🎊 Ejderha Mavisi Konfeti',
+                        id: 'porto', name: 'Porto', celeb: 'confetti', celebText: 'Ejderha Mavisi Konfeti',
                         kits: [
                             { style: 'stripes', primary: '#1D4ED8', secondary: '#FFFFFF', text: '#0F172A', gk: '#EAB308' },
                             { style: 'solid', primary: '#F97316', secondary: '#1E3A8A', text: '#FFFFFF', gk: '#16A34A' }
                         ]
                     },
                     {
-                        id: 'ayaks', name: 'Ayaks', celeb: 'confetti', celebText: '🎊 Amsterdam Konfetisi',
+                        id: 'ayaks', name: 'Ayaks', celeb: 'confetti', celebText: 'Amsterdam Konfetisi',
                         kits: [
                             { style: 'stripes', primary: '#FFFFFF', secondary: '#DC2626', text: '#0F172A', gk: '#16A34A' },
                             { style: 'solid', primary: '#1E3A8A', secondary: '#FACC15', text: '#FFFFFF', gk: '#EA580C' }
                         ]
                     },
                     {
-                        id: 'inter_mayami', name: 'İnter Mayami', celeb: 'confetti', celebText: '🎊 Pembe-Siyah Şölen',
+                        id: 'inter_mayami', name: 'İnter Mayami', celeb: 'confetti', celebText: 'Pembe-Siyah Şölen',
                         kits: [
                             { style: 'solid', primary: '#F472B6', secondary: '#0F172A', text: '#0F172A', gk: '#16A34A' },
                             { style: 'sash', primary: '#0F172A', secondary: '#F472B6', text: '#F472B6', gk: '#EAB308' }
                         ]
                     },
                     {
-                        id: 'al_nasr', name: 'Al Nasr', celeb: 'gold', celebText: '👑 Çöl Altını Yıldızları',
+                        id: 'al_nasr', name: 'Al Nasr', celeb: 'gold', celebText: 'Çöl Altını Yıldızları',
                         kits: [
                             { style: 'sleeves', primary: '#FACC15', secondary: '#1E3A8A', text: '#1E3A8A', gk: '#16A34A' },
                             { style: 'solid', primary: '#1E3A8A', secondary: '#FACC15', text: '#FACC15', gk: '#EA580C' }
@@ -1312,7 +1451,6 @@
 
         const ALL_TEAMS = LEAGUES.flatMap(l => l.teams.map(t => ({ ...t, leagueId: l.id, leagueName: l.name })));
 
-        // Parodi Stadyumlar (Görsel Önizlemeli)
         const STADIUMS = [
             { id: 'bogaz', name: 'Boğazın İncisi', turf: 'horizontal', base: '#16A34A', alt: '#15803D', border: '#14532D', line: 'rgba(255,255,255,0.88)' },
             { id: 'kadikoy', name: 'Kadıköy Mabedi', turf: 'checkers', base: '#22C55E', alt: '#16A34A', border: '#166534', line: 'rgba(255,255,255,0.9)' },
@@ -1322,7 +1460,6 @@
             { id: 'kuzey', name: 'Kuzey Kış Parkı', turf: 'horizontal', base: '#86EFAC', alt: '#4ADE80', border: '#166534', line: '#FFFFFF' }
         ];
 
-        // Saha Çizgi Desenleri
         const PITCH_PATTERNS = [
             { id: 'classic', name: 'Klasik Stadyum' },
             { id: 'circles', name: 'Daireli Santra' },
@@ -1330,7 +1467,6 @@
             { id: 'cup', name: 'Avrupa Kupası' }
         ];
 
-        // Maç Topları
         const MATCH_BALLS = [
             { id: 'classic', name: 'Klasik Yıldız', main: '#FFFFFF', patch: '#0F172A' },
             { id: 'gold', name: 'Altın Kupa', main: '#FACC15', patch: '#78350F' },
@@ -1343,10 +1479,11 @@
            4. UYGULAMA DURUMU (STATE)
         ============================================================================ */
         const state = {
-            mode: '1v1',          // '1v1' veya 'bot'
-            speed: 'normal',      // 'slow', 'normal' (varsayılan), 'fast'
-            duration: 120,        // 120 - 600 saniye (2 dk - 10 dk)
-            outfieldCount: 3,     // 3, 4, 5, 6 (+1 kaleci)
+            mode: '1v1',
+            difficulty: 'hard',
+            speed: 'normal',
+            duration: 120,
+            outfieldCount: 3,
             noGoalkeeper: false,
             activeLeague: 'super_ligim',
             p1TeamId: 'ferenbache',
@@ -1356,6 +1493,8 @@
             stadiumId: 'bogaz',
             patternId: 'classic',
             ballId: 'classic',
+            tournamentRound: 0,
+            tournamentOpponents: [],
             settings: {
                 sound: true,
                 volume: 80,
@@ -1372,6 +1511,13 @@
 
         function getTeamById(id) {
             return ALL_TEAMS.find(t => t.id === id) || ALL_TEAMS[0];
+        }
+
+        function getCelebIconId(celeb) {
+            if (celeb === 'flames') return '#ico-flame';
+            if (celeb === 'sparks') return '#ico-bolt';
+            if (celeb === 'gold') return '#ico-crown';
+            return '#ico-star';
         }
 
         /* ============================================================================
@@ -1397,13 +1543,11 @@
                 ctx.fill();
             }
 
-            // Zemin Gölgesi
             ctx.beginPath();
             ctx.arc(x + 1.5, y + 2.5, r, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
             ctx.fill();
 
-            // Forma Kırpma Alanı
             ctx.beginPath();
             ctx.arc(x, y, r, 0, Math.PI * 2);
             ctx.clip();
@@ -1436,13 +1580,11 @@
                     ctx.fillRect(x - r, y - r, r * 0.44, r * 2);
                     ctx.fillRect(x + r * 0.56, y - r, r * 0.44, r * 2);
                 } else if (kit.style === 'hoops') {
-                    // Yatay göğüs bandı
                     ctx.fillRect(x - r, y - r * 0.32, r * 2, r * 0.64);
                 }
             }
             ctx.restore();
 
-            // Dış Hat & Numara
             ctx.save();
             ctx.beginPath();
             ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -1456,7 +1598,7 @@
             ctx.textBaseline = 'middle';
             ctx.strokeStyle = 'rgba(0,0,0,0.45)';
             ctx.lineWidth = 2.4;
-            const label = isGK ? 'K' : String(num);
+            const label = isGK ? '1' : String(num);
             ctx.strokeText(label, x, y + 0.5);
             ctx.fillText(label, x, y + 0.5);
             ctx.restore();
@@ -1606,8 +1748,8 @@
             c2.clearRect(0, 0, 60, 60);
             drawPlayerDisc(c2, 30, 30, 21, k2, 9, false, false);
 
-            document.getElementById('celeb-p1-text').textContent = t1.celebText;
-            document.getElementById('celeb-p2-text').textContent = t2.celebText;
+            document.getElementById('celeb-p1-text').innerHTML = `<svg class="w-3 h-3 text-amber-500 shrink-0"><use href="${getCelebIconId(t1.celeb)}"/></svg><span>${t1.celebText}</span>`;
+            document.getElementById('celeb-p2-text').innerHTML = `<svg class="w-3 h-3 text-amber-500 shrink-0"><use href="${getCelebIconId(t2.celeb)}"/></svg><span>${t2.celebText}</span>`;
         }
 
         function renderLeagueTeamSelects() {
@@ -1793,7 +1935,6 @@
                 });
             });
 
-            // 6 Parodi Lig Sekmeleri
             const leagueTabs = document.getElementById('league-tabs');
             const renderLeagueTabs = () => {
                 leagueTabs.innerHTML = '';
@@ -1801,8 +1942,8 @@
                     const b = document.createElement('button');
                     b.type = 'button';
                     const active = lg.id === state.activeLeague;
-                    b.className = `preview-item px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer transition ${active ? 'btn-accent' : 'app-subtle'}`;
-                    b.textContent = lg.name;
+                    b.className = `preview-item px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer transition flex items-center gap-1.5 ${active ? 'btn-accent' : 'app-subtle'}`;
+                    b.innerHTML = `<span class="text-[9px] px-1.5 py-0.5 rounded bg-black/15 font-black">${lg.badge}</span><span>${lg.name}</span>`;
                     b.addEventListener('click', () => {
                         state.activeLeague = lg.id;
                         state.p1TeamId = lg.teams[0].id;
@@ -1826,14 +1967,18 @@
                 updateTeamPreviews();
             });
 
+            // LİG AYIRT ETMEKSİZİN TÜM 40 TAKIM ARASINDAN RASTGELE EŞLEŞTİRME
             document.getElementById('btn-random-both').addEventListener('click', () => {
-                const league = LEAGUES.find(l => l.id === state.activeLeague) || LEAGUES[0];
-                const pool = league.teams;
+                const pool = ALL_TEAMS;
                 const i1 = Math.floor(Math.random() * pool.length);
                 let i2 = Math.floor(Math.random() * pool.length);
-                if (i2 === i1 && pool.length > 1) i2 = (i1 + 1) % pool.length;
+                while (i2 === i1 && pool.length > 1) {
+                    i2 = Math.floor(Math.random() * pool.length);
+                }
                 state.p1TeamId = pool[i1].id;
                 state.p2TeamId = pool[i2].id;
+                state.activeLeague = pool[i1].leagueId;
+                renderLeagueTabs();
                 renderLeagueTeamSelects();
                 triggerHaptic(20);
             });
@@ -1866,7 +2011,30 @@
                         b.classList.toggle('border-transparent', !active);
                         b.classList.toggle('app-subtle', !active);
                     });
-                    document.getElementById('label-p2-role').textContent = state.mode === '1v1' ? 'Üst Kale (2. Oyuncu)' : 'Üst Kale (Çok Zor Bot)';
+
+                    const diffBox = document.getElementById('bot-difficulty-box');
+                    if (state.mode === '1v1') {
+                        diffBox.classList.add('hidden');
+                        document.getElementById('label-p2-role').textContent = 'Üst Kale (2. Oyuncu)';
+                    } else {
+                        diffBox.classList.remove('hidden');
+                        document.getElementById('label-p2-role').textContent = state.mode === 'tournament' ? 'Üst Kale (Turnuva Rakibi)' : 'Üst Kale (Yapay Zeka)';
+                    }
+                    triggerHaptic(15);
+                });
+            });
+
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.difficulty = btn.dataset.diff;
+                    document.querySelectorAll('.diff-btn').forEach(b => {
+                        const active = b.dataset.diff === state.difficulty;
+                        b.classList.toggle('border-green-600', active);
+                        b.classList.toggle('bg-green-600/10', active);
+                        b.classList.toggle('font-extrabold', active);
+                        b.classList.toggle('border-transparent', !active);
+                        b.classList.toggle('app-subtle', !active);
+                    });
                     triggerHaptic(15);
                 });
             });
@@ -1919,7 +2087,7 @@
         }
 
         /* ============================================================================
-           7. SANAL JOYSTICK (180 DERECE DÖNDÜRÜLMÜŞ 2. OYUNCU DESTEKLİ + GÖLGELİ OKLAR)
+           7. KUTUSUZ TAM EKRAN (SAHA İÇİ DAHİL) DOKUNULAN YERDE BELİREN ŞEFFAF JOYSTICK
         ============================================================================ */
         const controls = {
             p1: { x: 0, y: 0, active: false },
@@ -1927,15 +2095,27 @@
             keys: {}
         };
 
-        function bindJoystick(zoneId, knobId, prefix, playerKey, isRotated180 = false) {
-            const zone = document.getElementById(zoneId);
-            const knob = document.getElementById(knobId);
-            let activeTouchId = null;
+        function initScreenAnywhereFloatingJoysticks() {
+            const gameScreen = document.getElementById('game-screen');
+            const trackers = {
+                p1: {
+                    id: null, ox: 0, oy: 0,
+                    ring: document.getElementById('float-joy-p1'),
+                    knob: document.getElementById('float-knob-p1'),
+                    prefix: 'p1', rotated: false
+                },
+                p2: {
+                    id: null, ox: 0, oy: 0,
+                    ring: document.getElementById('float-joy-p2'),
+                    knob: document.getElementById('float-knob-p2'),
+                    prefix: 'p2', rotated: true
+                }
+            };
 
-            const highlightArrows = (nx, ny) => {
-                const glowColor = playerKey === 'p1' ? '#16A34A' : '#E11D48';
-                const idleColor = '#CBD5E1';
-                const glowShadow = `drop-shadow(0 0 5px ${glowColor})`;
+            const highlightArrows = (tr, nx, ny) => {
+                const glowColor = tr.prefix === 'p1' ? '#16A34A' : '#E11D48';
+                const idleColor = 'rgba(255,255,255,0.55)';
+                const glowShadow = `drop-shadow(0 0 6px ${glowColor})`;
 
                 const dirs = {
                     up: ny < -0.35,
@@ -1949,7 +2129,7 @@
                 };
 
                 Object.keys(dirs).forEach(k => {
-                    const el = document.getElementById(`${prefix}-arrow-${k}`);
+                    const el = document.getElementById(`${tr.prefix}-arrow-${k}`);
                     if (!el) return;
                     if (dirs[k]) {
                         el.setAttribute('fill', glowColor);
@@ -1961,17 +2141,28 @@
                 });
             };
 
-            const processPointer = (clientX, clientY) => {
-                const rect = zone.getBoundingClientRect();
-                const cx = rect.left + rect.width / 2;
-                const cy = rect.top + rect.height / 2;
-                const maxR = rect.width * 0.34;
+            const startJoystick = (playerKey, touchId, clientX, clientY) => {
+                const tr = trackers[playerKey];
+                tr.id = touchId;
+                tr.ox = clientX;
+                tr.oy = clientY;
+                tr.ring.style.left = `${clientX}px`;
+                tr.ring.style.top = `${clientY}px`;
+                tr.knob.style.transform = 'translate(0px, 0px)';
+                tr.ring.classList.add('visible');
+                controls[playerKey].x = 0;
+                controls[playerKey].y = 0;
+                controls[playerKey].active = true;
+            };
 
-                let dx = clientX - cx;
-                let dy = clientY - cy;
+            const moveJoystick = (playerKey, clientX, clientY) => {
+                const tr = trackers[playerKey];
+                const maxR = 42;
+                const dx = clientX - tr.ox;
+                const dy = clientY - tr.oy;
 
-                let localDx = isRotated180 ? -dx : dx;
-                let localDy = isRotated180 ? -dy : dy;
+                let localDx = tr.rotated ? -dx : dx;
+                let localDy = tr.rotated ? -dy : dy;
 
                 const dist = Math.hypot(localDx, localDy);
                 if (dist > maxR) {
@@ -1979,76 +2170,86 @@
                     localDy = (localDy / dist) * maxR;
                 }
 
-                knob.style.transform = `translate(${localDx}px, ${localDy}px)`;
+                tr.knob.style.transform = `translate(${localDx}px, ${localDy}px)`;
                 const lnx = localDx / maxR;
                 const lny = localDy / maxR;
-                highlightArrows(lnx, lny);
+                highlightArrows(tr, lnx, lny);
 
-                controls[playerKey].x = isRotated180 ? -lnx : lnx;
-                controls[playerKey].y = isRotated180 ? -lny : lny;
-                controls[playerKey].active = dist > 4;
+                controls[playerKey].x = tr.rotated ? -lnx : lnx;
+                controls[playerKey].y = tr.rotated ? -lny : lny;
+                controls[playerKey].active = dist > 3;
             };
 
-            const reset = () => {
-                activeTouchId = null;
-                knob.style.transform = 'translate(0px, 0px)';
+            const endJoystick = (playerKey) => {
+                const tr = trackers[playerKey];
+                tr.id = null;
+                tr.ring.classList.remove('visible');
+                tr.knob.style.transform = 'translate(0px, 0px)';
                 controls[playerKey].x = 0;
                 controls[playerKey].y = 0;
                 controls[playerKey].active = false;
-                highlightArrows(0, 0);
+                highlightArrows(tr, 0, 0);
             };
 
-            zone.addEventListener('touchstart', (e) => {
+            // Saha içi dahil oyun ekranındaki herhangi bir dokunuşu yakala (butonlar hariç)
+            gameScreen.addEventListener('touchstart', (e) => {
+                if (e.target.closest('button')) return;
                 e.preventDefault();
-                if (activeTouchId !== null) return;
-                const t = e.changedTouches[0];
-                activeTouchId = t.identifier;
-                processPointer(t.clientX, t.clientY);
-            }, { passive: false });
+                const halfH = window.innerHeight * 0.5;
 
-            zone.addEventListener('touchmove', (e) => {
-                e.preventDefault();
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     const t = e.changedTouches[i];
-                    if (t.identifier === activeTouchId) {
-                        processPointer(t.clientX, t.clientY);
-                        break;
+                    if (state.mode === '1v1' && t.clientY < halfH) {
+                        if (trackers.p2.id === null) startJoystick('p2', t.identifier, t.clientX, t.clientY);
+                    } else {
+                        if (trackers.p1.id === null) startJoystick('p1', t.identifier, t.clientX, t.clientY);
                     }
                 }
             }, { passive: false });
 
-            const onEnd = (e) => {
+            gameScreen.addEventListener('touchmove', (e) => {
+                if (trackers.p1.id !== null || trackers.p2.id !== null) e.preventDefault();
                 for (let i = 0; i < e.changedTouches.length; i++) {
-                    if (e.changedTouches[i].identifier === activeTouchId) {
-                        reset();
-                        break;
-                    }
+                    const t = e.changedTouches[i];
+                    if (t.identifier === trackers.p1.id) moveJoystick('p1', t.clientX, t.clientY);
+                    if (t.identifier === trackers.p2.id) moveJoystick('p2', t.clientX, t.clientY);
+                }
+            }, { passive: false });
+
+            const handleTouchEnd = (e) => {
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    const t = e.changedTouches[i];
+                    if (t.identifier === trackers.p1.id) endJoystick('p1');
+                    if (t.identifier === trackers.p2.id) endJoystick('p2');
                 }
             };
-            zone.addEventListener('touchend', onEnd);
-            zone.addEventListener('touchcancel', onEnd);
+            gameScreen.addEventListener('touchend', handleTouchEnd);
+            gameScreen.addEventListener('touchcancel', handleTouchEnd);
 
-            let mouseActive = false;
-            zone.addEventListener('mousedown', (e) => {
-                mouseActive = true;
-                processPointer(e.clientX, e.clientY);
+            // Masaüstü fare desteği
+            gameScreen.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) return;
+                const halfH = window.innerHeight * 0.5;
+                if (state.mode === '1v1' && e.clientY < halfH) {
+                    startJoystick('p2', 'mouse', e.clientX, e.clientY);
+                } else {
+                    startJoystick('p1', 'mouse', e.clientX, e.clientY);
+                }
             });
             window.addEventListener('mousemove', (e) => {
-                if (mouseActive) processPointer(e.clientX, e.clientY);
+                if (trackers.p1.id === 'mouse') moveJoystick('p1', e.clientX, e.clientY);
+                if (trackers.p2.id === 'mouse') moveJoystick('p2', e.clientX, e.clientY);
             });
             window.addEventListener('mouseup', () => {
-                if (mouseActive) {
-                    mouseActive = false;
-                    reset();
-                }
+                if (trackers.p1.id === 'mouse') endJoystick('p1');
+                if (trackers.p2.id === 'mouse') endJoystick('p2');
             });
         }
 
-        bindJoystick('joy-p1', 'knob-p1', 'p1', 'p1', false);
-        bindJoystick('joy-p2', 'knob-p2', 'p2', 'p2', true);
+        initScreenAnywhereFloatingJoysticks();
 
         /* ============================================================================
-           8. GENİŞLETİLMİŞ DİKEY STADYUM MOTORU, %50 OTOMATİK ŞUT DESTEĞİ & PRO BOT AI
+           8. STADYUM MOTORU, RASTGELE BAŞLANGIÇ, FALSO FİZİĞİ VE TAKIM AI
         ============================================================================ */
         class ImperialStadiumMatch {
             constructor() {
@@ -2059,7 +2260,6 @@
                 this.lastTime = 0;
                 this.goalPauseTimer = 0;
 
-                // Daha Ferah ve Geniş Dikey Saha Mantıksal Çözünürlüğü (6v6 + GK için bol pas alanı)
                 this.W = 680;
                 this.H = 1080;
                 this.pad = 38;
@@ -2072,9 +2272,16 @@
                 this.doubleGoalTimer = 0;
                 this.nextDoubleIn = 25;
 
+                this.kickoffPending = true;
+                this.kickoffTeam = 'p1';
+                this.botKickoffDelay = 0;
+
+                this.penaltyTurn = 'p1';
+                this.penaltyShots = { p1: 0, p2: 0 };
+
                 this.players = [];
                 this.particles = [];
-                this.ball = { x: this.W / 2, y: this.H / 2, vx: 0, vy: 0, r: 12, spin: 0, owner: null };
+                this.ball = { x: this.W / 2, y: this.H / 2, vx: 0, vy: 0, curve: 0, r: 12, spin: 0, owner: null };
 
                 this.p1PressTimer = 0;
                 this.p2PressTimer = 0;
@@ -2085,24 +2292,38 @@
             getSpeedMultiplier() {
                 if (state.speed === 'slow') return 0.78;
                 if (state.speed === 'fast') return 1.28;
-                return 1.0; // Normal
+                return 1.0;
+            }
+
+            getBotConfig() {
+                const map = {
+                    easy:   { speedMult: 0.72, reaction: 0.85, shotSpeed: 740, passAcc: 0.65, tackleChance: 0.15, label: 'KOLAY' },
+                    medium: { speedMult: 0.88, reaction: 0.55, shotSpeed: 840, passAcc: 0.82, tackleChance: 0.45, label: 'ORTA' },
+                    hard:   { speedMult: 1.02, reaction: 0.32, shotSpeed: 930, passAcc: 0.94, tackleChance: 0.80, label: 'ZOR' },
+                    legend: { speedMult: 1.15, reaction: 0.16, shotSpeed: 1020, passAcc: 1.00, tackleChance: 1.00, label: 'EFSANE' }
+                };
+                return map[state.difficulty] || map.hard;
             }
 
             bindButtonsAndKeys() {
                 document.getElementById('btn-p1-primary').addEventListener('pointerdown', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     this.triggerAction('p1', 'primary');
                 });
                 document.getElementById('btn-p1-secondary').addEventListener('pointerdown', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     this.triggerAction('p1', 'secondary');
                 });
                 document.getElementById('btn-p2-primary').addEventListener('pointerdown', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     if (state.mode === '1v1') this.triggerAction('p2', 'primary');
                 });
                 document.getElementById('btn-p2-secondary').addEventListener('pointerdown', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     if (state.mode === '1v1') this.triggerAction('p2', 'secondary');
                 });
 
@@ -2121,9 +2342,17 @@
                 });
             }
 
-            start() {
+            start(keepTournament = false) {
+                if (state.mode === 'tournament' && !keepTournament) {
+                    state.tournamentRound = 0;
+                    const pool = ALL_TEAMS.filter(t => t.id !== state.p1TeamId);
+                    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+                    state.tournamentOpponents = [shuffled[0].id, shuffled[1].id, shuffled[2].id];
+                    state.p2TeamId = state.tournamentOpponents[0];
+                }
+
                 this.score = { p1: 0, p2: 0 };
-                this.timeLeft = state.duration;
+                this.timeLeft = state.mode === 'penalty' ? 999 : state.duration;
                 this.doubleGoalActive = false;
                 this.doubleGoalTimer = 0;
                 this.nextDoubleIn = Math.max(18, Math.floor(state.duration * 0.2));
@@ -2132,17 +2361,26 @@
                 this.paused = false;
                 this.running = true;
 
+                this.penaltyTurn = 'p1';
+                this.penaltyShots = { p1: 0, p2: 0 };
+
                 const t1 = getTeamById(state.p1TeamId);
                 const t2 = getTeamById(state.p2TeamId);
                 const k1 = t1.kits[state.p1KitIdx];
                 const k2 = t2.kits[state.p2KitIdx];
                 const stad = STADIUMS.find(s => s.id === state.stadiumId) || STADIUMS[0];
+                const botCfg = this.getBotConfig();
 
                 document.getElementById('score-name-p1').textContent = t1.name.toUpperCase();
                 document.getElementById('score-name-p2').textContent = t2.name.toUpperCase();
                 document.getElementById('p1-hud-name').textContent = t1.name.toUpperCase();
                 document.getElementById('p2-hud-name').textContent = t2.name.toUpperCase();
-                document.getElementById('bot-hud-name').textContent = `${t2.name.toUpperCase()} (BOT)`;
+
+                const roundNames = ['ÇEYREK FİNAL', 'YARI FİNAL', 'BÜYÜK FİNAL'];
+                document.getElementById('bot-hud-name').textContent = state.mode === 'tournament'
+                    ? `${t2.name.toUpperCase()} (${roundNames[state.tournamentRound]})`
+                    : `${t2.name.toUpperCase()} (BOT)`;
+                document.getElementById('bot-diff-badge').textContent = botCfg.label;
                 document.getElementById('bot-stadium-label').textContent = stad.name;
 
                 document.getElementById('score-dot-p1').style.backgroundColor = k1.primary;
@@ -2160,7 +2398,14 @@
 
                 this.updateScoreUI();
                 this.createSquads();
-                this.resetKickoff('p1');
+
+                // MAÇA BAŞLAYAN TARAF RASTGELE BELİRLENİR
+                const randomStarter = Math.random() < 0.5 ? 'p1' : 'p2';
+                if (state.mode === 'penalty') {
+                    this.setupPenaltyShot('p1');
+                } else {
+                    this.resetKickoff(randomStarter);
+                }
 
                 audio.playWhistle(false);
                 this.resizeCanvas();
@@ -2175,39 +2420,57 @@
                 this.canvas.height = rect.height * dpr;
             }
 
+            assignPositionNumbers(roles) {
+                const pools = {
+                    DEF: [2, 3, 4, 5, 13, 15, 22, 24, 28, 33],
+                    MID: [6, 7, 8, 10, 14, 16, 18, 20, 21, 25],
+                    FWD: [9, 11, 17, 19, 23, 27, 30, 77, 99]
+                };
+                const used = new Set();
+                return roles.map(role => {
+                    const pool = [...pools[role]].sort(() => Math.random() - 0.5);
+                    let chosen = pool.find(num => !used.has(num));
+                    if (!chosen) {
+                        for (let n = 2; n <= 99; n++) {
+                            if (!used.has(n)) { chosen = n; break; }
+                        }
+                    }
+                    used.add(chosen);
+                    return chosen;
+                });
+            }
+
             createSquads() {
                 this.players = [];
                 const n = state.outfieldCount;
-                // Geniş sahaya oranlı ferah oyuncu yarıçapı
                 const radius = n >= 5 ? 16 : 18;
 
-                // Genişletilmiş Dikey Saha Formasyonları
                 const formations = {
                     3: [
-                        { x: 0.50, y: 0.80, num: 4 },
-                        { x: 0.25, y: 0.62, num: 8 },
-                        { x: 0.75, y: 0.62, num: 10 }
+                        { x: 0.50, y: 0.80, role: 'DEF' },
+                        { x: 0.25, y: 0.62, role: 'MID' },
+                        { x: 0.75, y: 0.62, role: 'FWD' }
                     ],
                     4: [
-                        { x: 0.28, y: 0.80, num: 3 },
-                        { x: 0.72, y: 0.80, num: 4 },
-                        { x: 0.32, y: 0.61, num: 8 },
-                        { x: 0.68, y: 0.58, num: 10 }
+                        { x: 0.28, y: 0.80, role: 'DEF' },
+                        { x: 0.72, y: 0.80, role: 'DEF' },
+                        { x: 0.32, y: 0.61, role: 'MID' },
+                        { x: 0.68, y: 0.58, role: 'FWD' }
                     ],
                     5: [
-                        { x: 0.23, y: 0.81, num: 2 },
-                        { x: 0.77, y: 0.81, num: 3 },
-                        { x: 0.50, y: 0.70, num: 6 },
-                        { x: 0.24, y: 0.57, num: 7 },
-                        { x: 0.76, y: 0.57, num: 9 }
+                        { x: 0.23, y: 0.81, role: 'DEF' },
+                        { x: 0.77, y: 0.81, role: 'DEF' },
+                        { x: 0.50, y: 0.70, role: 'MID' },
+                        { x: 0.24, y: 0.57, role: 'MID' },
+                        { x: 0.76, y: 0.57, role: 'FWD' }
                     ],
                     6: [
-                        { x: 0.20, y: 0.82, num: 2 },
-                        { x: 0.50, y: 0.82, num: 4 },
-                        { x: 0.80, y: 0.82, num: 3 },
-                        { x: 0.27, y: 0.66, num: 8 },
-                        { x: 0.73, y: 0.66, num: 10 },
-                        { x: 0.50, y: 0.56, num: 9 }
+                        { x: 0.20, y: 0.82, role: 'DEF' },
+                        { x: 0.50, y: 0.82, role: 'DEF' },
+                        { x: 0.80, y: 0.82, role: 'DEF' },
+                        { x: 0.27, y: 0.66, role: 'MID' },
+                        { x: 0.73, y: 0.66, role: 'MID' },
+                        { x: 0.50, y: 0.56, role: 'FWD' }
                     ]
                 };
 
@@ -2215,11 +2478,15 @@
                 const pw = this.W - this.pad * 2;
                 const ph = this.H - this.pad * 2;
 
+                const p1Nums = this.assignPositionNumbers(f.map(item => item.role));
+                const p2Nums = this.assignPositionNumbers(f.map(item => item.role));
+
                 f.forEach((pos, idx) => {
                     this.players.push({
                         team: 'p1',
                         isGK: false,
-                        num: pos.num,
+                        role: pos.role,
+                        num: p1Nums[idx],
                         baseX: this.pad + pw * pos.x,
                         baseY: this.pad + ph * pos.y,
                         x: 0, y: 0, vx: 0, vy: 0,
@@ -2235,7 +2502,8 @@
                     this.players.push({
                         team: 'p2',
                         isGK: false,
-                        num: pos.num,
+                        role: pos.role,
+                        num: p2Nums[idx],
                         baseX: this.pad + pw * (1 - pos.x),
                         baseY: this.pad + ph * (1 - pos.y),
                         x: 0, y: 0, vx: 0, vy: 0,
@@ -2247,15 +2515,15 @@
                     });
                 });
 
-                if (!state.noGoalkeeper) {
+                if (!state.noGoalkeeper || state.mode === 'penalty') {
                     this.players.push({
-                        team: 'p1', isGK: true, num: 1,
+                        team: 'p1', isGK: true, role: 'GK', num: 1,
                         baseX: this.W / 2, baseY: this.H - this.pad - 24,
                         x: 0, y: 0, vx: 0, vy: 0, r: radius + 1,
                         tackleTimer: 0, cooldown: 0, isControlled: false
                     });
                     this.players.push({
-                        team: 'p2', isGK: true, num: 1,
+                        team: 'p2', isGK: true, role: 'GK', num: 1,
                         baseX: this.W / 2, baseY: this.pad + 24,
                         x: 0, y: 0, vx: 0, vy: 0, r: radius + 1,
                         tackleTimer: 0, cooldown: 0, isControlled: false
@@ -2264,11 +2532,20 @@
             }
 
             resetKickoff(team = 'p1') {
+                if (state.mode === 'penalty') {
+                    this.setupPenaltyShot(team);
+                    return;
+                }
+
+                this.kickoffPending = true;
+                this.kickoffTeam = team;
+                this.botKickoffDelay = 0.75;
+
                 this.ball.x = this.W / 2;
                 this.ball.y = this.H / 2;
                 this.ball.vx = 0;
                 this.ball.vy = 0;
-                this.ball.owner = null;
+                this.ball.curve = 0;
 
                 this.players.forEach(p => {
                     p.x = p.baseX;
@@ -2278,10 +2555,49 @@
                     p.tackleTimer = 0;
                 });
 
-                const kicker = this.players.find(p => p.team === team && p.isControlled);
+                const teamPlayers = this.players.filter(p => p.team === team && !p.isGK);
+                const kicker = teamPlayers[teamPlayers.length - 1];
+                const receiver = teamPlayers[teamPlayers.length - 2] || teamPlayers[0];
+
+                teamPlayers.forEach(p => p.isControlled = (p === kicker));
+
                 if (kicker) {
                     kicker.x = this.W / 2;
-                    kicker.y = this.H / 2 + (team === 'p1' ? 28 : -28);
+                    kicker.y = this.H / 2 + (team === 'p1' ? 16 : -16);
+                    this.ball.owner = kicker;
+                }
+                if (receiver && receiver !== kicker) {
+                    receiver.x = this.W / 2 + 88;
+                    receiver.y = this.H / 2 + (team === 'p1' ? 54 : -54);
+                }
+
+                const starterName = getTeamById(team === 'p1' ? state.p1TeamId : state.p2TeamId).name.toUpperCase();
+                const banner = document.getElementById('kickoff-banner');
+                banner.textContent = `SANTRA (${starterName}): BAŞLAMAK İÇİN PAS TUŞUNA BASIN`;
+                banner.classList.remove('hidden');
+            }
+
+            setupPenaltyShot(shooterTeam) {
+                this.kickoffPending = false;
+                document.getElementById('kickoff-banner').classList.add('hidden');
+                this.penaltyTurn = shooterTeam;
+
+                this.players.forEach(p => {
+                    p.x = p.isGK ? this.W / 2 : -200;
+                    p.y = p.isGK ? (p.team === 'p1' ? this.H - this.pad - 24 : this.pad + 24) : -200;
+                });
+
+                const shooter = this.players.find(p => p.team === shooterTeam && !p.isGK);
+                if (shooter) {
+                    shooter.isControlled = true;
+                    shooter.x = this.W / 2;
+                    shooter.y = shooterTeam === 'p1' ? (this.pad + 150) : (this.H - this.pad - 150);
+                    this.ball.owner = shooter;
+                    this.ball.x = shooter.x;
+                    this.ball.y = shooter.y + (shooterTeam === 'p1' ? -18 : 18);
+                    this.ball.vx = 0;
+                    this.ball.vy = 0;
+                    this.ball.curve = 0;
                 }
             }
 
@@ -2326,42 +2642,43 @@
             updateActionButtons() {
                 const ownerTeam = this.ball.owner ? this.ball.owner.team : null;
 
-                // 1. Oyuncu Butonları (Yan Yana: Sol PAS/İKİNCİL BASKI, Sağ ŞUT/MÜDAHALE)
                 const p1Pri = document.getElementById('btn-p1-primary');
                 const p1Sec = document.getElementById('btn-p1-secondary');
                 if (ownerTeam === 'p1') {
-                    p1Pri.textContent = 'ŞUT 🔥';
-                    p1Pri.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-green-600 text-white font-black text-[11px] leading-tight shadow border-b-4 border-green-800 cursor-pointer flex items-center justify-center text-center';
-                    p1Sec.textContent = 'PAS 🎯';
-                    p1Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[10px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center';
+                    const locked = this.kickoffPending && this.kickoffTeam === 'p1';
+                    p1Pri.textContent = locked ? 'KİLİTLİ' : 'ŞUT';
+                    p1Pri.style.opacity = locked ? '0.45' : '1';
+                    p1Pri.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-green-600 text-white font-black text-xs leading-tight shadow border-b-4 border-green-800 cursor-pointer flex items-center justify-center text-center';
+                    p1Sec.textContent = locked ? 'SANTRA PAS' : 'PAS';
+                    p1Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[11px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center';
                 } else {
-                    p1Pri.textContent = 'MÜDAHALE ⚡';
+                    p1Pri.style.opacity = '1';
+                    p1Pri.textContent = 'MÜDAHALE';
                     p1Pri.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-amber-500 text-white font-black text-[10px] leading-tight shadow border-b-4 border-amber-700 cursor-pointer flex items-center justify-center text-center';
                     p1Sec.textContent = 'İKİNCİL BASKI';
-                    p1Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-slate-700 text-white font-extrabold text-[9px] leading-tight shadow border-b-4 border-slate-900 cursor-pointer flex items-center justify-center text-center';
+                    p1Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-slate-700 text-white font-extrabold text-[10px] leading-tight shadow border-b-4 border-slate-900 cursor-pointer flex items-center justify-center text-center';
                 }
 
-                // 2. Oyuncu Butonları
                 if (state.mode === '1v1') {
                     const p2Pri = document.getElementById('btn-p2-primary');
                     const p2Sec = document.getElementById('btn-p2-secondary');
                     if (ownerTeam === 'p2') {
-                        p2Pri.textContent = 'ŞUT 🔥';
-                        p2Pri.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] leading-tight shadow border-b-4 border-rose-700 cursor-pointer flex items-center justify-center text-center';
-                        p2Sec.textContent = 'PAS 🎯';
-                        p2Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[10px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center';
+                        const locked = this.kickoffPending && this.kickoffTeam === 'p2';
+                        p2Pri.textContent = locked ? 'KİLİTLİ' : 'ŞUT';
+                        p2Pri.style.opacity = locked ? '0.45' : '1';
+                        p2Pri.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-rose-500 text-white font-black text-xs leading-tight shadow border-b-4 border-rose-700 cursor-pointer flex items-center justify-center text-center';
+                        p2Sec.textContent = locked ? 'SANTRA PAS' : 'PAS';
+                        p2Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[11px] leading-tight shadow border-b-4 border-sky-700 cursor-pointer flex items-center justify-center text-center';
                     } else {
-                        p2Pri.textContent = 'MÜDAHALE ⚡';
+                        p2Pri.style.opacity = '1';
+                        p2Pri.textContent = 'MÜDAHALE';
                         p2Pri.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-amber-500 text-white font-black text-[10px] leading-tight shadow border-b-4 border-amber-700 cursor-pointer flex items-center justify-center text-center';
                         p2Sec.textContent = 'İKİNCİL BASKI';
-                        p2Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-slate-700 text-white font-extrabold text-[9px] leading-tight shadow border-b-4 border-slate-900 cursor-pointer flex items-center justify-center text-center';
+                        p2Sec.className = 'action-btn w-20 sm:w-22 h-12 px-1.5 rounded-xl bg-slate-700 text-white font-extrabold text-[10px] leading-tight shadow border-b-4 border-slate-900 cursor-pointer flex items-center justify-center text-center';
                     }
                 }
             }
 
-            /* ========================================================================
-               AKILLI %50 İSABETLİ OTOMATİK ŞUT DESTEĞİ + DOĞRUDAN KALE YÖNLENDİRME
-            ======================================================================== */
             computeShotVelocity(carrier, team, spdMult) {
                 const aim = this.getMoveVector(team);
                 const goalCenterX = this.W / 2;
@@ -2369,17 +2686,18 @@
                 const halfGoal = this.goalWidth / 2;
                 const shotSpeed = 940 * spdMult;
 
+                // Oyuncu hareketine göre topa falso (kavis) ekle
+                const curveFactor = aim.x * 165 * spdMult;
+
                 const aimMag = Math.hypot(aim.x, aim.y);
                 let isAimingAtGoal = false;
 
-                // Joystick aktifse, gösterilen doğrultunun kale çizgisiyle kesişimini hesapla
                 if (aimMag > 0.25) {
                     const movingTowardsGoal = (team === 'p1' && aim.y < -0.15) || (team === 'p2' && aim.y > 0.15);
                     if (movingTowardsGoal) {
                         const t = (goalLineY - carrier.y) / aim.y;
                         if (t > 0) {
                             const projectedX = carrier.x + aim.x * t;
-                            // Kale direklerinin biraz dışını da kapsayan hedefleme konisi
                             if (Math.abs(projectedX - goalCenterX) <= halfGoal + 22) {
                                 isAimingAtGoal = true;
                             }
@@ -2388,33 +2706,78 @@
                 }
 
                 if (isAimingAtGoal) {
-                    // Joystick doğrudan kaleyi gösteriyorsa tam gösterdiği köşeye/tarafa vur!
                     const len = aimMag || 1;
                     return {
                         vx: (aim.x / len) * shotSpeed,
-                        vy: (aim.y / len) * shotSpeed
+                        vy: (aim.y / len) * shotSpeed,
+                        curve: curveFactor
                     };
                 } else {
-                    // Kaleye doğru otomatik şut desteği: Yarı yarıya (%50) kale içi isabet, %50 hafif aut/direk!
                     const onTarget = Math.random() < 0.5;
                     let targetX;
                     if (onTarget) {
-                        // Kale direkleri arasında rastgele bir noktaya (köşeler dahil) isabetli vuruş
                         targetX = goalCenterX + (Math.random() * 2 - 1) * (halfGoal - 14);
                     } else {
-                        // Kale direğinin hemen dışına (sağ veya sol auta) giden şut
                         const side = Math.random() < 0.5 ? -1 : 1;
                         targetX = goalCenterX + side * (halfGoal + 18 + Math.random() * 48);
                     }
-
                     const dx = targetX - carrier.x;
                     const dy = goalLineY - carrier.y;
                     const len = Math.hypot(dx, dy) || 1;
                     return {
                         vx: (dx / len) * shotSpeed,
-                        vy: (dy / len) * shotSpeed
+                        vy: (dy / len) * shotSpeed,
+                        curve: curveFactor
                     };
                 }
+            }
+
+            executePass(carrier, team, spdMult) {
+                const aim = this.getMoveVector(team);
+                const mates = this.players.filter(m => m.team === team && m !== carrier && !m.isGK);
+                let target = null, bestScore = -Infinity;
+
+                mates.forEach(m => {
+                    const dx = m.x - carrier.x;
+                    const dy = m.y - carrier.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 28) return;
+                    let score = -dist * 0.35;
+                    if (Math.hypot(aim.x, aim.y) > 0.25) {
+                        const dot = (dx / dist) * aim.x + (dy / dist) * aim.y;
+                        score += dot * 380;
+                    } else {
+                        const forward = team === 'p1' ? -dy : dy;
+                        score += forward * 0.55;
+                    }
+                    if (score > bestScore) { bestScore = score; target = m; }
+                });
+
+                let dx, dy;
+                if (target) {
+                    dx = target.x - carrier.x;
+                    dy = target.y - carrier.y;
+                    this.players.filter(m => m.team === team).forEach(m => m.isControlled = (m === target && !m.isGK));
+                } else {
+                    dx = aim.x || 0.4;
+                    dy = team === 'p1' ? 0.6 : -0.6;
+                }
+
+                const len = Math.hypot(dx, dy) || 1;
+                const passSpeed = 680 * spdMult;
+                this.ball.owner = null;
+                this.ball.vx = (dx / len) * passSpeed;
+                this.ball.vy = (dy / len) * passSpeed;
+                this.ball.curve = aim.x * 75 * spdMult;
+                carrier.cooldown = 0.25;
+
+                if (this.kickoffPending) {
+                    this.kickoffPending = false;
+                    document.getElementById('kickoff-banner').classList.add('hidden');
+                }
+
+                audio.playPass();
+                triggerHaptic(18);
             }
 
             triggerAction(team, type) {
@@ -2427,59 +2790,33 @@
 
                 if (hasBall) {
                     const carrier = this.ball.owner;
-                    const aim = this.getMoveVector(team);
+
+                    if (this.kickoffPending && this.kickoffTeam === team) {
+                        if (type === 'secondary') {
+                            this.executePass(carrier, team, spdMult);
+                        } else {
+                            triggerHaptic([20, 30, 20]);
+                        }
+                        return;
+                    }
 
                     if (type === 'primary') {
-                        // AKILLI ŞUT
                         const vel = this.computeShotVelocity(carrier, team, spdMult);
                         this.ball.owner = null;
                         this.ball.vx = vel.vx;
                         this.ball.vy = vel.vy;
+                        this.ball.curve = vel.curve;
                         carrier.cooldown = 0.25;
                         audio.playShoot();
                         triggerHaptic(32);
                         this.spawnSparks(this.ball.x, this.ball.y, '#FACC15');
                     } else {
-                        // AKILLI PAS
-                        const mates = this.players.filter(m => m.team === team && m !== carrier);
-                        let target = null, bestScore = -Infinity;
-                        mates.forEach(m => {
-                            const dx = m.x - carrier.x;
-                            const dy = m.y - carrier.y;
-                            const dist = Math.hypot(dx, dy);
-                            if (dist < 32) return;
-                            let score = -dist * 0.35;
-                            if (Math.hypot(aim.x, aim.y) > 0.25) {
-                                const dot = (dx / dist) * aim.x + (dy / dist) * aim.y;
-                                score += dot * 380;
-                            } else {
-                                const forward = team === 'p1' ? -dy : dy;
-                                score += forward * 0.55;
-                            }
-                            if (score > bestScore) { bestScore = score; target = m; }
-                        });
-
-                        let dx, dy;
-                        if (target) {
-                            dx = target.x - carrier.x;
-                            dy = target.y - carrier.y;
-                            this.players.filter(m => m.team === team).forEach(m => m.isControlled = (m === target && !m.isGK));
-                        } else {
-                            dx = aim.x;
-                            dy = team === 'p1' ? -1 : 1;
-                        }
-                        const len = Math.hypot(dx, dy) || 1;
-                        const passSpeed = 680 * spdMult;
-                        this.ball.owner = null;
-                        this.ball.vx = (dx / len) * passSpeed;
-                        this.ball.vy = (dy / len) * passSpeed;
-                        carrier.cooldown = 0.22;
-                        audio.playPass();
-                        triggerHaptic(18);
+                        if (state.mode === 'penalty') return;
+                        this.executePass(carrier, team, spdMult);
                     }
                 } else {
+                    if (this.kickoffPending) return;
                     if (type === 'primary') {
-                        // MÜDAHALE
                         if (player.tackleTimer <= 0) {
                             const aim = this.getMoveVector(team);
                             let dx = this.ball.x - player.x;
@@ -2496,7 +2833,6 @@
                             triggerHaptic(26);
                         }
                     } else {
-                        // İKİNCİL BASKI
                         this.switchToNearest(team);
                         if (team === 'p1') this.p1PressTimer = 2.4;
                         else this.p2PressTimer = 2.4;
@@ -2522,47 +2858,65 @@
                     this.goalPauseTimer -= dt;
                     if (this.goalPauseTimer <= 0) {
                         document.getElementById('goal-celebration-overlay').classList.add('hidden');
-                        this.resetKickoff(this.lastConcededTeam || 'p1');
-                        audio.playWhistle(false);
+                        if (state.mode === 'penalty') {
+                            this.advancePenaltyTurn();
+                        } else {
+                            this.resetKickoff(this.lastConcededTeam || 'p1');
+                            audio.playWhistle(false);
+                        }
                     }
                     return;
                 }
 
-                this.timeLeft -= dt;
-                if (this.timeLeft <= 0) {
-                    this.timeLeft = 0;
-                    this.updateTimerUI();
-                    this.finishMatch();
+                if (this.kickoffPending) {
+                    if (this.kickoffTeam === 'p2' && state.mode !== '1v1') {
+                        this.botKickoffDelay -= dt;
+                        if (this.botKickoffDelay <= 0 && this.ball.owner) {
+                            this.executePass(this.ball.owner, 'p2', this.getSpeedMultiplier());
+                        }
+                    }
+                    this.updateBall(dt, this.getSpeedMultiplier());
+                    this.updateActionButtons();
                     return;
                 }
-                this.updateTimerUI();
 
-                // 2X Gol Süresi Döngüsü
-                if (this.doubleGoalActive) {
-                    this.doubleGoalTimer -= dt;
-                    if (this.doubleGoalTimer <= 0) {
-                        this.doubleGoalActive = false;
-                        document.getElementById('double-goal-banner').classList.add('hidden');
-                        document.getElementById('pitch-container').classList.remove('double-goal-active');
-                        this.nextDoubleIn = 26;
+                if (state.mode !== 'penalty') {
+                    this.timeLeft -= dt;
+                    if (this.timeLeft <= 0) {
+                        this.timeLeft = 0;
+                        this.updateTimerUI();
+                        this.finishMatch();
+                        return;
+                    }
+                    this.updateTimerUI();
+
+                    if (this.doubleGoalActive) {
+                        this.doubleGoalTimer -= dt;
+                        if (this.doubleGoalTimer <= 0) {
+                            this.doubleGoalActive = false;
+                            document.getElementById('double-goal-banner').classList.add('hidden');
+                            document.getElementById('pitch-container').classList.remove('double-goal-active');
+                            this.nextDoubleIn = 26;
+                        }
+                    } else {
+                        this.nextDoubleIn -= dt;
+                        if (this.nextDoubleIn <= 0 && this.timeLeft > 10) {
+                            this.doubleGoalActive = true;
+                            this.doubleGoalTimer = 15;
+                            document.getElementById('double-goal-banner').classList.remove('hidden');
+                            document.getElementById('pitch-container').classList.add('double-goal-active');
+                            audio.playWhistle(false);
+                            triggerHaptic([30, 40, 30]);
+                        }
                     }
                 } else {
-                    this.nextDoubleIn -= dt;
-                    if (this.nextDoubleIn <= 0 && this.timeLeft > 10) {
-                        this.doubleGoalActive = true;
-                        this.doubleGoalTimer = 15;
-                        document.getElementById('double-goal-banner').classList.remove('hidden');
-                        document.getElementById('pitch-container').classList.add('double-goal-active');
-                        audio.playWhistle(false);
-                        triggerHaptic([30, 40, 30]);
-                    }
+                    document.getElementById('hud-timer').textContent = 'PENALTI';
                 }
 
                 if (this.p1PressTimer > 0) this.p1PressTimer -= dt;
                 if (this.p2PressTimer > 0) this.p2PressTimer -= dt;
 
-                // Otomatik yakın oyuncuya geçiş
-                if (!this.ball.owner) {
+                if (!this.ball.owner && state.mode !== 'penalty') {
                     if (Math.hypot(this.getMoveVector('p1').x, this.getMoveVector('p1').y) > 0.1) {
                         const c1 = this.getControlled('p1');
                         if (c1 && Math.hypot(c1.x - this.ball.x, c1.y - this.ball.y) > 210) this.switchToNearest('p1');
@@ -2577,6 +2931,7 @@
                 const baseSpeed = 275 * spdMult;
 
                 this.players.forEach(p => {
+                    if (p.x < -100) return;
                     if (p.cooldown > 0) p.cooldown -= dt;
                     if (p.aiDecisionTimer > 0) p.aiDecisionTimer -= dt;
 
@@ -2599,17 +2954,17 @@
                         p.x += v.x * spd * dt;
                         p.y += v.y * spd * dt;
                     } else {
-                        this.updateTeammateOrProBot(p, dt, baseSpeed, spdMult);
+                        this.updateDynamicTeamAI(p, dt, baseSpeed, spdMult);
                     }
 
                     p.x = Math.max(this.pad + p.r, Math.min(this.W - this.pad - p.r, p.x));
                     p.y = Math.max(this.pad + p.r, Math.min(this.H - this.pad - p.r, p.y));
                 });
 
-                // Oyuncu Çarpışmaları
                 for (let i = 0; i < this.players.length; i++) {
                     for (let j = i + 1; j < this.players.length; j++) {
                         const a = this.players[i], b = this.players[j];
+                        if (a.x < -100 || b.x < -100) continue;
                         const dx = b.x - a.x, dy = b.y - a.y;
                         const d = Math.hypot(dx, dy);
                         const minD = a.r + b.r;
@@ -2627,15 +2982,12 @@
                 this.updateActionButtons();
             }
 
-            /* ========================================================================
-               ÇOK ZOR (PRO) KALECİ VE TAKTİKSEL BOT YAPAY ZEKASI
-            ======================================================================== */
             updateGoalkeeper(gk, dt, spdMult) {
+                const botCfg = this.getBotConfig();
                 const goalY = gk.team === 'p1' ? (this.H - this.pad - 24) : (this.pad + 24);
                 const minX = this.W / 2 - this.goalWidth * 0.45;
                 const maxX = this.W / 2 + this.goalWidth * 0.45;
 
-                // Topun geliş yönünü öngörerek pozisyon alma (Pro Refleks)
                 let predictedX = this.ball.x;
                 if (!this.ball.owner && Math.abs(this.ball.vy) > 100) {
                     const timeToGoal = Math.abs((goalY - this.ball.y) / this.ball.vy);
@@ -2648,15 +3000,14 @@
                 let ty = goalY;
 
                 const distToBall = Math.hypot(this.ball.x - this.W / 2, this.ball.y - goalY);
-                if (distToBall < 175) {
+                if (distToBall < 175 && state.mode !== 'penalty') {
                     ty = goalY + (gk.team === 'p1' ? -28 : 28);
                 }
 
                 const dx = tx - gk.x, dy = ty - gk.y;
                 const d = Math.hypot(dx, dy);
                 if (d > 2) {
-                    // Çok Zor seviyede kaleci daha çevik
-                    const gkAgility = (gk.team === 'p2' && state.mode === 'bot') ? 285 : 250;
+                    const gkAgility = (gk.team === 'p2' && state.mode !== '1v1') ? (265 * botCfg.speedMult) : 255;
                     const spd = Math.min(gkAgility * spdMult, d * 9.5);
                     gk.x += (dx / d) * spd * dt;
                     gk.y += (dy / d) * spd * dt;
@@ -2666,8 +3017,11 @@
                     gk.holdTime = (gk.holdTime || 0) + dt;
                     if (gk.holdTime > 0.42) {
                         gk.holdTime = 0;
+                        if (state.mode === 'penalty') {
+                            this.advancePenaltyTurn();
+                            return;
+                        }
                         this.ball.owner = null;
-                        // Boştaki takım arkadaşına isabetli degaj
                         const mates = this.players.filter(m => m.team === gk.team && !m.isGK);
                         const targetMate = mates[Math.floor(Math.random() * mates.length)];
                         let dirX = targetMate ? (targetMate.x - gk.x) : (Math.random() - 0.5) * 120;
@@ -2675,6 +3029,7 @@
                         const len = Math.hypot(dirX, dirY) || 1;
                         this.ball.vx = (dirX / len) * 720 * spdMult;
                         this.ball.vy = (dirY / len) * 720 * spdMult;
+                        this.ball.curve = 0;
                         gk.cooldown = 0.4;
                         audio.playShoot();
                     }
@@ -2683,48 +3038,47 @@
                 }
             }
 
-            updateTeammateOrProBot(p, dt, baseSpeed, spdMult) {
-                const isProBot = (p.team === 'p2' && state.mode === 'bot');
+            updateDynamicTeamAI(p, dt, baseSpeed, spdMult) {
+                const isBotTeam = (p.team === 'p2' && state.mode !== '1v1');
+                const botCfg = this.getBotConfig();
+                const effectiveBaseSpeed = isBotTeam ? (baseSpeed * botCfg.speedMult) : baseSpeed;
+
                 const secondPress = (p.team === 'p1' && this.p1PressTimer > 0)
                     || (p.team === 'p2' && this.p2PressTimer > 0);
 
-                // 1. TOP BU OYUNCUDAYSA (PRO BOT HÜCUM ZEKASI)
                 if (this.ball.owner === p) {
                     const targetGoalY = p.team === 'p1' ? this.pad : (this.H - this.pad);
                     const distToGoal = Math.abs(targetGoalY - p.y);
 
-                    // Önündeki en yakın rakip savunmacıyı kontrol et
-                    const opponents = this.players.filter(o => o.team !== p.team);
+                    const opponents = this.players.filter(o => o.team !== p.team && o.x > -100);
                     let nearestOpp = null, minOppDist = Infinity;
                     opponents.forEach(o => {
                         const d = Math.hypot(o.x - p.x, o.y - p.y);
                         if (d < minOppDist) { minOppDist = d; nearestOpp = o; }
                     });
 
-                    // Kaleye şut menzilindeyse köşeye sert ve isabetli şut çek!
-                    if (distToGoal < 360 && p.aiDecisionTimer <= 0) {
+                    if (distToGoal < 365 && p.aiDecisionTimer <= 0) {
                         const cornerSide = Math.random() < 0.5 ? -1 : 1;
                         const aimX = (this.W / 2) + cornerSide * (this.goalWidth * 0.36);
                         const dx = aimX - p.x;
                         const dy = targetGoalY - p.y;
                         const len = Math.hypot(dx, dy) || 1;
                         this.ball.owner = null;
-                        this.ball.vx = (dx / len) * 940 * spdMult;
-                        this.ball.vy = (dy / len) * 940 * spdMult;
+                        this.ball.vx = (dx / len) * botCfg.shotSpeed * spdMult;
+                        this.ball.vy = (dy / len) * botCfg.shotSpeed * spdMult;
+                        this.ball.curve = -cornerSide * 90 * spdMult;
                         p.cooldown = 0.32;
                         audio.playShoot();
                         this.spawnSparks(this.ball.x, this.ball.y, '#FACC15');
                         return;
                     }
 
-                    // Rakip baskı yapıyorsa (yakındaysa) daha öndeki açık takım arkadaşına akıllı pas at
-                    if (minOppDist < 95 && p.aiDecisionTimer <= 0) {
-                        const mates = this.players.filter(m => m.team === p.team && m !== p && !m.isGK);
+                    if (minOppDist < 95 && p.aiDecisionTimer <= 0 && Math.random() < botCfg.passAcc) {
+                        const mates = this.players.filter(m => m.team === p.team && m !== p && !m.isGK && m.x > -100);
                         let bestMate = null, bestVal = -Infinity;
                         mates.forEach(m => {
                             const progress = p.team === 'p2' ? (m.y - p.y) : (p.y - m.y);
-                            if (progress > 30) {
-                                // Takım arkadaşının etrafı boş mu?
+                            if (progress > 25) {
                                 let space = 200;
                                 opponents.forEach(o => {
                                     space = Math.min(space, Math.hypot(o.x - m.x, o.y - m.y));
@@ -2741,14 +3095,14 @@
                             this.ball.owner = null;
                             this.ball.vx = (dx / len) * 720 * spdMult;
                             this.ball.vy = (dy / len) * 720 * spdMult;
+                            this.ball.curve = 0;
                             p.cooldown = 0.25;
-                            p.aiDecisionTimer = 0.45;
+                            p.aiDecisionTimer = botCfg.reaction;
                             audio.playPass();
                             return;
                         }
                     }
 
-                    // Rakipten sıyrılarak kaleye doğru dripling yap
                     let dodgeX = 0;
                     if (nearestOpp && minOppDist < 120) {
                         dodgeX = p.x < nearestOpp.x ? -110 : 110;
@@ -2757,15 +3111,16 @@
                     const dx = targetX - p.x;
                     const dy = targetGoalY - p.y;
                     const dist = Math.hypot(dx, dy) || 1;
-                    const carrySpeed = isProBot ? baseSpeed * 0.96 : baseSpeed * 0.86;
-                    p.x += (dx / dist) * carrySpeed * dt;
-                    p.y += (dy / dist) * carrySpeed * dt;
+                    p.x += (dx / dist) * (effectiveBaseSpeed * 0.94) * dt;
+                    p.y += (dy / dist) * (effectiveBaseSpeed * 0.94) * dt;
                     return;
                 }
 
-                // 2. TOP BU OYUNCUDA DEĞİLSE (PRO BOT SAVUNMA VE POZİSYON ALMA)
-                const mates = this.players.filter(m => m.team === p.team && !m.isGK);
-                // Topa en yakın 2 oyuncuyu sırala (Çok Zor modda bot ikili sıkıştırma uygular)
+                const ownerTeam = this.ball.owner ? this.ball.owner.team : null;
+                const isAttacking = (ownerTeam === p.team);
+                const isDefending = (ownerTeam !== null && ownerTeam !== p.team);
+
+                const mates = this.players.filter(m => m.team === p.team && !m.isGK && m.x > -100);
                 const sortedByBall = [...mates].sort((a, b) =>
                     Math.hypot(a.x - this.ball.x, a.y - this.ball.y) - Math.hypot(b.x - this.ball.x, b.y - this.ball.y)
                 );
@@ -2773,59 +3128,77 @@
                 const isFirstPresser = (sortedByBall[0] === p);
                 const isSecondPresser = (sortedByBall[1] === p);
 
-                // Topun gelecekteki konumunu tahmin et (Pro öngörü)
                 const predBallX = this.ball.x + this.ball.vx * 0.16;
                 const predBallY = this.ball.y + this.ball.vy * 0.16;
 
-                let tx = p.baseX, ty = p.baseY, spd = baseSpeed * 0.78;
+                let tx = p.baseX;
+                let ty = p.baseY;
+                let spd = effectiveBaseSpeed * 0.84;
 
-                if (isProBot) {
-                    if (isFirstPresser) {
-                        tx = predBallX;
-                        ty = predBallY;
-                        spd = baseSpeed * 1.02; // Hızlı ve kararlı baskı
+                const waveX = Math.sin(performance.now() * 0.0022 + p.num) * 26;
+                const waveY = Math.cos(performance.now() * 0.0018 + p.num) * 18;
 
-                        // Top rakip oyuncudaysa ve çok yaklaştıysa kayarak müdahale (tackle) yap!
-                        const distToBall = Math.hypot(this.ball.x - p.x, this.ball.y - p.y);
-                        if (this.ball.owner && this.ball.owner.team !== p.team && distToBall < 68 && p.tackleTimer <= 0 && p.aiDecisionTimer <= 0) {
-                            const dx = this.ball.x - p.x;
-                            const dy = this.ball.y - p.y;
-                            const len = Math.hypot(dx, dy) || 1;
-                            p.vx = (dx / len) * 580 * spdMult;
-                            p.vy = (dy / len) * 580 * spdMult;
-                            p.tackleTimer = 0.25;
-                            p.aiDecisionTimer = 0.9;
-                            audio.playTackle();
-                            return;
-                        }
-                    } else if (isSecondPresser && this.ball.y < this.H * 0.65) {
-                        // Pas açısını kapatarak ikinci baskı uygula
-                        tx = (predBallX + this.W / 2) * 0.5;
-                        ty = predBallY - 45;
-                        spd = baseSpeed * 0.92;
-                    } else {
-                        // Hücumda veya savunmada taktiksel boş alanlara koş
-                        const teamHasBall = this.ball.owner && this.ball.owner.team === p.team;
-                        if (teamHasBall) {
-                            tx = p.baseX + (this.ball.x - this.W / 2) * 0.2;
-                            ty = Math.min(this.H - this.pad - 60, p.baseY + 190); // İleri destek koşusu
-                            spd = baseSpeed * 0.88;
-                        } else {
-                            tx = p.baseX + (this.ball.x - this.W / 2) * 0.32;
-                            ty = p.baseY + (this.ball.y - this.H / 2) * 0.38;
+                if (isAttacking) {
+                    const dir = p.team === 'p1' ? -1 : 1;
+                    const rolePush = p.role === 'FWD' ? 250 : (p.role === 'MID' ? 190 : 120);
+                    const lateralPull = (this.ball.x - this.W / 2) * 0.32;
+                    tx = p.baseX + lateralPull + waveX;
+                    ty = p.baseY + dir * rolePush + waveY;
+
+                    if (this.ball.owner) {
+                        const dCarrier = Math.hypot(tx - this.ball.owner.x, ty - this.ball.owner.y);
+                        if (dCarrier < 115) {
+                            tx += (tx < this.W / 2 ? -95 : 95);
                         }
                     }
-                } else {
-                    // İnsan oyuncunun yapay zeka takım arkadaşları
-                    if (secondPress && isFirstPresser) {
+
+                    ty = Math.max(this.pad + 75, Math.min(this.H - this.pad - 75, ty));
+                    spd = effectiveBaseSpeed * 0.90;
+
+                } else if (isDefending || ownerTeam === null) {
+                    if (isBotTeam && isFirstPresser) {
                         tx = predBallX;
                         ty = predBallY;
-                        spd = baseSpeed * 0.92;
+                        spd = effectiveBaseSpeed * 1.02;
+
+                        const distToBall = Math.hypot(this.ball.x - p.x, this.ball.y - p.y);
+                        if (this.ball.owner && this.ball.owner.team !== p.team && distToBall < 68 && p.tackleTimer <= 0 && p.aiDecisionTimer <= 0) {
+                            if (Math.random() < botCfg.tackleChance) {
+                                const dx = this.ball.x - p.x;
+                                const dy = this.ball.y - p.y;
+                                const len = Math.hypot(dx, dy) || 1;
+                                p.vx = (dx / len) * 580 * spdMult;
+                                p.vy = (dy / len) * 580 * spdMult;
+                                p.tackleTimer = 0.25;
+                                p.aiDecisionTimer = 0.85;
+                                audio.playTackle();
+                                return;
+                            }
+                        }
+                    } else if (!isBotTeam && secondPress && isFirstPresser) {
+                        tx = predBallX;
+                        ty = predBallY;
+                        spd = effectiveBaseSpeed * 0.95;
+                    } else if (!isBotTeam && ownerTeam === null && isFirstPresser && !p.isControlled) {
+                        tx = predBallX;
+                        ty = predBallY;
+                        spd = effectiveBaseSpeed * 0.92;
+                    } else if (isBotTeam && isSecondPresser && (state.difficulty === 'hard' || state.difficulty === 'legend')) {
+                        tx = (predBallX + this.W / 2) * 0.52;
+                        ty = predBallY - 48;
+                        spd = effectiveBaseSpeed * 0.92;
                     } else {
-                        const teamHasBall = this.ball.owner && this.ball.owner.team === p.team;
-                        const forwardShift = teamHasBall ? -110 : 0;
-                        tx = p.baseX + (this.ball.x - this.W / 2) * 0.28;
-                        ty = p.baseY + (this.ball.y - this.H / 2) * 0.35 + forwardShift;
+                        const ownGoalY = p.team === 'p1' ? (this.H - this.pad - 65) : (this.pad + 65);
+                        const retreatDir = p.team === 'p1' ? 1 : -1;
+                        const roleRetreat = p.role === 'DEF' ? 55 : (p.role === 'MID' ? 85 : 110);
+
+                        tx = p.baseX * 0.65 + this.ball.x * 0.35 + waveX * 0.6;
+                        ty = p.baseY + retreatDir * roleRetreat + (this.ball.y - this.H / 2) * 0.28;
+
+                        if (p.team === 'p1') ty = Math.min(ownGoalY, ty);
+                        else ty = Math.max(ownGoalY, ty);
+
+                        spd = effectiveBaseSpeed * 0.86;
                     }
                 }
 
@@ -2847,8 +3220,12 @@
                     b.y = o.y + dirY * (o.r + b.r - 3);
                     b.vx = 0;
                     b.vy = 0;
+                    b.curve = 0;
+
+                    if (this.kickoffPending) return;
 
                     this.players.forEach(p => {
+                        if (p.x < -100) return;
                         if (p.team !== o.team && p.cooldown <= 0) {
                             const d = Math.hypot(p.x - b.x, p.y - b.y);
                             if (d < p.r + b.r + (p.tackleTimer > 0 ? 9 : 1)) {
@@ -2865,6 +3242,10 @@
                     return;
                 }
 
+                // Falso (Magnus etkisi) ile topa kavis verme
+                b.vx += b.curve * dt;
+                b.curve *= Math.pow(0.95, dt * 60);
+
                 b.x += b.vx * dt;
                 b.y += b.vy * dt;
                 b.vx *= Math.pow(0.986, dt * 60);
@@ -2873,10 +3254,11 @@
 
                 for (let i = 0; i < this.players.length; i++) {
                     const p = this.players[i];
-                    if (p.cooldown > 0) continue;
+                    if (p.x < -100 || p.cooldown > 0) continue;
                     const d = Math.hypot(p.x - b.x, p.y - b.y);
                     if (d < p.r + b.r) {
                         b.owner = p;
+                        b.curve = 0;
                         if (!p.isGK) {
                             this.players.filter(m => m.team === p.team).forEach(m => m.isControlled = (m === p));
                         }
@@ -2905,13 +3287,13 @@
                         const dot = b.vx * nx + b.vy * ny;
                         b.vx = (b.vx - 2 * dot * nx) * 0.8;
                         b.vy = (b.vy - 2 * dot * ny) * 0.8;
+                        b.curve = 0;
                         audio.playPostHit();
                         triggerHaptic(32);
                         this.spawnSparks(pt.x, pt.y, '#FFFFFF');
                     }
                 });
 
-                // GOL KONTROLÜ
                 if (b.x > goalLeft && b.x < goalRight) {
                     if (b.y - b.r < this.pad - 8) {
                         this.handleGoal('p1');
@@ -2923,7 +3305,6 @@
                     }
                 }
 
-                // Taç ve Aut Çizgileri
                 if (b.x - b.r < this.pad) {
                     b.x = this.pad + b.r;
                     b.vx = Math.abs(b.vx) * 0.82;
@@ -2936,10 +3317,29 @@
                     if (b.y - b.r < this.pad) {
                         b.y = this.pad + b.r;
                         b.vy = Math.abs(b.vy) * 0.82;
+                        if (state.mode === 'penalty') this.advancePenaltyTurn();
                     } else if (b.y + b.r > this.H - this.pad) {
                         b.y = this.H - this.pad - b.r;
                         b.vy = -Math.abs(b.vy) * 0.82;
+                        if (state.mode === 'penalty') this.advancePenaltyTurn();
                     }
+                }
+            }
+
+            advancePenaltyTurn() {
+                this.penaltyShots[this.penaltyTurn]++;
+                if (this.penaltyShots.p1 >= 5 && this.penaltyShots.p2 >= 5 && this.score.p1 !== this.score.p2) {
+                    this.finishMatch();
+                    return;
+                }
+                const next = this.penaltyTurn === 'p1' ? 'p2' : 'p1';
+                this.setupPenaltyShot(next);
+                if (next === 'p2' && state.mode === 'penalty') {
+                    setTimeout(() => {
+                        if (this.running && this.penaltyTurn === 'p2' && this.ball.owner) {
+                            this.triggerAction('p2', 'primary');
+                        }
+                    }, 900);
                 }
             }
 
@@ -2959,7 +3359,7 @@
                 this.spawnTeamCelebration(teamObj.celeb, kitObj.primary, kitObj.secondary);
 
                 const overlay = document.getElementById('goal-celebration-overlay');
-                document.getElementById('goal-sub-text').textContent = this.doubleGoalActive ? '⚡ 2X GOL SÜRESİ BONUSU!' : 'STADYUM AYAĞA KALKTI!';
+                document.getElementById('goal-sub-text').textContent = this.doubleGoalActive ? '2X GOL SÜRESİ BONUSU!' : 'STADYUM AYAĞA KALKTI!';
                 document.getElementById('goal-main-text').textContent = this.doubleGoalActive ? 'GOOOOL! x2' : 'GOOOOL!';
                 document.getElementById('goal-team-text').textContent = `${teamObj.name} (+${pts} Gol)`;
                 overlay.classList.remove('hidden');
@@ -3063,17 +3463,37 @@
                 document.getElementById('end-p1-score').textContent = this.score.p1;
                 document.getElementById('end-p2-score').textContent = this.score.p2;
 
+                const badge = document.getElementById('end-stage-badge');
+                const rematchLbl = document.getElementById('btn-rematch-label');
+
                 let title = 'DOSTLUK KAZANDI (BERABERE)!';
-                if (this.score.p1 > this.score.p2) title = `🏆 ${n1.toUpperCase()} KAZANDI!`;
-                else if (this.score.p2 > this.score.p1) title = `🏆 ${n2.toUpperCase()} KAZANDI!`;
+                if (this.score.p1 > this.score.p2) title = `${n1.toUpperCase()} KAZANDI!`;
+                else if (this.score.p2 > this.score.p1) title = `${n2.toUpperCase()} KAZANDI!`;
+
+                if (state.mode === 'tournament') {
+                    const rounds = ['ÇEYREK FİNAL', 'YARI FİNAL', 'BÜYÜK FİNAL'];
+                    badge.textContent = rounds[state.tournamentRound];
+                    if (this.score.p1 > this.score.p2) {
+                        if (state.tournamentRound < 2) {
+                            title = `TUR ATLANDI! (${rounds[state.tournamentRound + 1]})`;
+                            rematchLbl.textContent = 'SONRAKİ TUR';
+                        } else {
+                            title = `ŞAMPİYON ${n1.toUpperCase()}!`;
+                            rematchLbl.textContent = 'YENİ KUPA';
+                        }
+                    } else {
+                        title = 'TURNUVADAN ELENDİNİZ!';
+                        rematchLbl.textContent = 'TEKRAR DENE';
+                    }
+                } else {
+                    badge.textContent = 'MAÇ SONUCU';
+                    rematchLbl.textContent = 'RÖVANŞ';
+                }
 
                 document.getElementById('end-winner-text').textContent = title;
                 document.getElementById('match-end-modal').classList.remove('hidden');
             }
 
-            /* ========================================================================
-               GENİŞ DİKEY SAHA, DESEN, TOP VE OYUNCU RENDER MOTORU
-            ======================================================================== */
             render() {
                 const ctx = this.ctx;
                 const cw = this.canvas.width;
@@ -3087,7 +3507,7 @@
                 this.drawVerticalGoals(ctx);
                 this.drawMatchBall(ctx);
 
-                const sorted = [...this.players].sort((a, b) => a.y - b.y);
+                const sorted = [...this.players].filter(p => p.x > -100).sort((a, b) => a.y - b.y);
                 const k1 = getTeamById(state.p1TeamId).kits[state.p1KitIdx];
                 const k2 = getTeamById(state.p2TeamId).kits[state.p2KitIdx];
 
@@ -3144,7 +3564,6 @@
                     ctx.restore();
                 }
 
-                // Saha Çizgileri
                 ctx.strokeStyle = stad.line;
                 ctx.lineWidth = 3.5;
                 ctx.strokeRect(this.pad, this.pad, pw, ph);
@@ -3190,12 +3609,10 @@
                 ctx.fillStyle = stad.line;
                 ctx.fill();
 
-                // Üst ve Alt Ceza Sahaları
                 const boxW = 335, boxH = 155;
                 ctx.strokeRect(this.W / 2 - boxW / 2, this.pad, boxW, boxH);
                 ctx.strokeRect(this.W / 2 - boxW / 2, this.H - this.pad - boxH, boxW, boxH);
 
-                // Altıpaslar
                 const smW = 205, smH = 58;
                 ctx.strokeRect(this.W / 2 - smW / 2, this.pad, smW, smH);
                 ctx.strokeRect(this.W / 2 - smW / 2, this.H - this.pad - smH, smW, smH);
@@ -3209,15 +3626,12 @@
                 ctx.strokeStyle = '#FFFFFF';
                 ctx.lineWidth = 3.5;
 
-                // Üst Kale Filesi
                 ctx.fillRect(gl, this.pad - this.goalDepth, this.goalWidth, this.goalDepth);
                 ctx.strokeRect(gl, this.pad - this.goalDepth, this.goalWidth, this.goalDepth);
 
-                // Alt Kale Filesi
                 ctx.fillRect(gl, this.H - this.pad, this.goalWidth, this.goalDepth);
                 ctx.strokeRect(gl, this.H - this.pad, this.goalWidth, this.goalDepth);
 
-                // 4 Kale Direği
                 [
                     { x: gl, y: this.pad },
                     { x: gr, y: this.pad },
@@ -3311,7 +3725,7 @@
                 document.getElementById('match-end-modal').classList.add('hidden');
                 document.getElementById('pause-modal').classList.add('hidden');
                 document.getElementById('game-screen').classList.remove('hidden');
-                match.start();
+                match.start(false);
             });
 
             document.getElementById('btn-pause').addEventListener('click', () => {
@@ -3338,7 +3752,17 @@
 
             document.getElementById('btn-rematch').addEventListener('click', () => {
                 document.getElementById('match-end-modal').classList.add('hidden');
-                match.start();
+                if (state.mode === 'tournament' && match.score.p1 > match.score.p2) {
+                    if (state.tournamentRound < 2) {
+                        state.tournamentRound++;
+                        state.p2TeamId = state.tournamentOpponents[state.tournamentRound];
+                        match.start(true);
+                    } else {
+                        match.start(false);
+                    }
+                } else {
+                    match.start(false);
+                }
             });
         });
     </script>
